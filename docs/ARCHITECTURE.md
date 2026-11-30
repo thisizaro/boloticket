@@ -54,3 +54,22 @@ sequenceDiagram
 - Clips shipped in the repo for replies: many PCs have no Bengali voice.
 - Browser speech recognition for input: no key. Cost: Chrome and internet needed. `speech.js` is the only file that knows about the engine, so Bhashini or Sarvam can replace it.
 - Every decision and incident is logged in `docs/log.jsonl`.
+
+## Planned for the finale (not built yet)
+
+The prototype proves the flow. The full version keeps the same dialog and replaces the parts around it.
+
+```mermaid
+flowchart LR
+  P[Passenger] --> K[Kiosk screen]
+  K --> API[API on Cloud Run]
+  API --> STT[Speech-to-Text<br/>language detection]
+  API --> V[Vertex AI<br/>returns slots]
+  V --> C[Station list check]
+  C --> D[dialog.js rules<br/>decide what happens]
+  D --> TTS[Text-to-Speech]
+  TTS --> K
+  D -. needs permission .-> CRIS[CRIS fares and tickets]
+```
+
+The model only fills slots. The rules still decide when to confirm and pay, so a wrong guess is read back to the passenger before any money moves.

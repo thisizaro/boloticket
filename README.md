@@ -28,6 +28,20 @@ Without Docker: `python server.py` (Python 3.9 or newer, nothing to install).
 
 Choose the language the microphone listens in at the top right. No microphone? Type the same sentence at the bottom.
 
+## This is a prototype
+
+This is the Round 2 selection prototype, not the final product. It shows one core flow working end to end: one spoken sentence becomes a ticket request, is read back, confirmed and printed as a sample. It knows the stations listed on its screen and uses fixed rules, so it will not understand every sentence.
+
+For the finale we plan to build the full version on Google Cloud, with a proper backend. Nothing in this table exists yet:
+
+| Part | Today | Planned |
+|---|---|---|
+| Hearing | Chrome speech recognition, one chosen language | Google Cloud Speech-to-Text with language detection |
+| Understanding | Rules in `nlu.js`, 78 stations | Vertex AI model that returns the same slots, checked against the station list |
+| Speaking | Clips shipped in the repo | Google Cloud Text-to-Speech, whole sentences |
+| Backend | Static file server | API on Cloud Run, keys kept on the server |
+| Fares and tickets | Indicative sample | CRIS integration, which needs their permission |
+
 ## What is real and what is simulated
 
 - Real: speech recognition (Chrome's engine), understanding, the spoken conversation, the spoken replies.

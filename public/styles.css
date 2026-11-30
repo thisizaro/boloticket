@@ -73,3 +73,12 @@ footer p { flex: 1 1 360px; }
   #talk { width: 176px; height: 176px; margin: 20px 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.proto { background: var(--signal); color: var(--deep); padding: 8px 32px; font-size: 16px; }
+.stations { max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 32px 28px; }
+.stations h2 { font-size: 18px; color: var(--signal); font-weight: 600; margin-bottom: 10px; }
+.stations ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); }
+body[data-unknown="yes"] .stations ul { color: var(--paper); }
+body[data-unknown="yes"] .stations { outline: 3px solid var(--signal); outline-offset: -8px; border-radius: 14px; padding-top: 18px; }
+main { padding-bottom: 14px; }
+.board { min-height: 400px; }

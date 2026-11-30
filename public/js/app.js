@@ -1,5 +1,6 @@
 // Connects the dialog to the screen, the microphone and the reply clips.
-import { ORIGINS } from './data.js';
+import { ORIGINS, STATIONS } from './data.js';
+import { TEXT } from './text.js';
 import { Dialog } from './dialog.js';
 import { listen, speechSupported, SPEECH_ERRORS } from './speech.js';
 import { speak, stopVoice, captionFor, lastClips } from './voice.js';
@@ -12,12 +13,6 @@ let micLang = params.get('lang') || 'bn';
 let session = null;
 let turn = 0;
 let shown = {};
-
-const TEXT = {
-  bn: { prompt: 'কোথায় যাবেন?', sub: 'বোতাম টিপে বলুন', talk: 'বলুন', listening: 'শুনছি…', single: 'একদিকের', return: 'যাওয়া-আসা' },
-  hi: { prompt: 'कहाँ जाना है?', sub: 'बटन दबाकर बोलिए', talk: 'बोलिए', listening: 'सुन रहा हूँ…', single: 'एक तरफ़', return: 'आना-जाना' },
-  en: { prompt: 'Where to?', sub: 'Press the button and say it', talk: 'Speak', listening: 'Listening…', single: 'Single', return: 'Return' },
-};
 
 function setSlot(name, value, empty) {
   const row = document.querySelector(`[data-slot="${name}"]`);
@@ -41,6 +36,15 @@ function render() {
   $('prompt').textContent = TEXT[v.state === 'idle' ? micLang : v.lang].prompt;
   $('prompt-sub').textContent = TEXT[v.state === 'idle' ? micLang : v.lang].sub;
   $('talk-label').textContent = document.body.dataset.mic === 'on' ? TEXT[micLang].listening : TEXT[micLang].talk;
+  const ui = v.state === 'idle' ? micLang : v.lang;
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = TEXT[ui][el.dataset.t];
+  document.body.dataset.unknown = dialog.lastSay?.includes('unknown_station') ? 'yes' : 'no';
+  $('station-list').replaceChildren(...STATIONS.filter((x) => x.from[dialog.originId] != null).map((x) => {
+    const li = document.createElement('li');
+    li.textContent = x.names[ui];
+    return li;
+  }));
+  for (const o of $('origin').options) o.textContent = ORIGINS.find((x) => x.id === o.value).names[ui];
   setSlot('dest', v.dest ? v.dest.names[v.lang] : null, '·····');
   setSlot('count', v.slots.count ? String(v.slots.count) : null, '··');
   setSlot('journey', v.slots.journey ? t[v.slots.journey] : null, '·····');

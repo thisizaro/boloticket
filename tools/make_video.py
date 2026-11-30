@@ -194,7 +194,7 @@ CARD_SCENES = {
          '<div class="or fade" style="--d:.5s">or</div>'
          '<div class="big-card pop" style="--d:.35s"><b>Pay a facilitator</b><span>to work the machine for you</span></div>'
          '</div>'
-         '<div class="sub fade muted" style="--d:1.0s;margin-top:34px;font-size:36px">Railways runs a facilitator scheme for exactly this.</div>',
+         '<div class="sub fade muted" style="--d:.7s;margin-top:34px;font-size:36px">Railways runs a facilitator scheme for exactly this.</div>',
          "So many people queue, or pay a facilitator. <span class='y'>Railways runs a facilitator scheme for exactly this.</span>",
          "So people still queue, or pay a facilitator. Railways runs a facilitator scheme for exactly this."),
         ("h4",
@@ -243,7 +243,7 @@ CARD_SCENES = {
          '<div class="kicker pop">NOW, FOR REAL</div>'
          '<div class="head pop" style="font-size:112px;--d:.1s">A real voice,<br><span class="y">the real microphone</span></div>',
          "Now the real thing: a real voice, the real microphone, the browser's speech recognition.",
-         "Now the real thing. A real voice, the real microphone, the browser's speech recognition."),
+         "Now the real thing. A real voice, the real microphone."),
     ],
     "limits": [
         ("l1",
@@ -267,7 +267,7 @@ CARD_SCENES = {
 }
 
 SCENE_ORDER = ["hook", "idea", "bn", "hi", "live_intro", "live", "features", "limits", "close"]
-TAIL = {"close": 2.2}  # extra hold after narration of last beat
+TAIL = {"close": 1.3}  # extra hold after narration of last beat
 
 
 async def render_cards(wanted, has_live):
@@ -357,7 +357,7 @@ UI_SCENES = {
         ("wait", 0.8),
         ("say", HI_ORDER),
         ("wait", 0.3),
-        ("clips", 'It answers in Hindi: "Barasat, two return tickets, 40 rupees."', 3),
+        ("clips", 'It answers in Hindi: "Barasat, two return tickets..."', 2),
         ("narr", "Wrong number? Just say so."),
         ("say", HI_CORR),
         ("wait", 0.3),
@@ -485,7 +485,7 @@ async def record_ui(scene, steps, base, label):
                             events.append((cur, clip_file(u), "clip"))
                             cur += probe(clip_file(u))[0]
                     # wait for the reply to finish playing (the app plays clips one after another)
-                    await asyncio.sleep(max(total - 0.05, 0.0) + (0.7 if keep is urls else 0.0))
+                    await asyncio.sleep(max(total - 0.55, 0.0) + (0.25 if keep is urls else 0.0))
             await asyncio.sleep(0.4)
             t_end = time.time()
             await cdp.send("Page.stopScreencast")

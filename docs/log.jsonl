@@ -19,3 +19,4 @@
 {"time": "2026-11-30T22:47:07+05:30", "type": "incident", "what": "User tested by voice: unknown stations gave poor answers, Bengali and Hindi replies sounded unnatural", "why": "Rewriting replies and expanding stations"}
 {"time": "2026-11-30T22:47:08+05:30", "type": "decision", "what": "State in app, README, PRD, deck and video that this is a prototype; production plan on Google Cloud", "why": "Avoid judges reading the prototype as the final product"}
 {"time": "2026-11-30T22:47:08+05:30", "type": "decision", "what": "Demo uses two synthetic voices, one for the machine and one for a simulated passenger, labelled as simulated", "why": "User asked for no live recording"}
+{"time": "2026-11-30T22:51:03+05:30", "type": "action", "what": "Replies rewritten as full sentences, screen text localised, 78 stations with sound matching, unknown-station reply; 78 parser and 18 dialog tests pass", "why": ""}

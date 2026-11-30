@@ -17,6 +17,7 @@ export class Dialog {
     this.slots = { destId: null, count: null, journey: null };
     this.misses = 0;
     this.asked = null;
+    this.lastSay = [];
   }
 
   get fare() {
@@ -31,6 +32,7 @@ export class Dialog {
   }
 
   out(say, listen = true) {
+    this.lastSay = say;
     return { say, listen, state: this.state, lang: this.lang };
   }
 
@@ -74,7 +76,7 @@ export class Dialog {
       case 'fare':
         return this.fill(heard.slots || {});
       default:
-        return this.miss();
+        return this.miss(true);
     }
   }
 
@@ -110,7 +112,8 @@ export class Dialog {
   }
 
   advance() {
-    if (!this.slots.destId) return this.next(['ask_dest'], 'destId');
+    // Asked for a station and still none recognised: say it is not in the list.
+    if (!this.slots.destId) return this.next([this.asked === 'destId' ? 'unknown_station' : 'ask_dest'], 'destId');
     if (!this.slots.count) return this.next(['ask_count'], 'count');
     if (!this.slots.journey) return this.next(['ask_journey'], 'journey');
     if (!this.fare) return this.next(['not_served', 'ask_dest'], 'destId');
@@ -147,12 +150,14 @@ export class Dialog {
     return this.out(['thanks'], false);
   }
 
-  miss() {
+  miss(heardSomething = false) {
     this.misses += 1;
     if (this.misses >= 3) {
       this.reset();
       return this.out(['cancelled'], false);
     }
+    // Words were heard, but no station in them: say that, instead of asking for the same sentence.
+    if (heardSomething && !this.slots.destId && this.state === 'listening') return this.next(['unknown_station'], 'destId');
     const again = { destId: 'ask_dest', count: 'ask_count', journey: 'ask_journey', confirm: 'shall_i_print' }[this.asked];
     return this.out(['sorry_repeat', ...(again ? [again] : [])]);
   }

@@ -25,7 +25,7 @@ VOICES = {
     "hi": "hi-IN-SwaraNeural",
     "en": "en-IN-NeerjaNeural",
 }
-CONCURRENCY = 6
+CONCURRENCY = 12
 RETRIES = 5
 
 # ---------------------------------------------------------------- table ----
@@ -48,70 +48,75 @@ ORIGINS = {
 }
 
 FIXED = {
+    "unknown_station": {
+        "bn": "এই স্টেশনটা এখনও আমার তালিকায় নেই। নিচের তালিকা থেকে একটা স্টেশনের নাম বলুন।",
+        "hi": "यह स्टेशन अभी मेरी सूची में नहीं है। नीचे की सूची से कोई स्टेशन बताइए।",
+        "en": "I do not have that station yet. Please say one from the list below.",
+    },
     "greet": {
-        "bn": "আপনি কোথায় যেতে চান?",
-        "hi": "आप कहाँ जाना चाहते हैं?",
-        "en": "Where do you want to go?",
+        "bn": "নমস্কার। কোথায় যাবেন, বলুন।",
+        "hi": "नमस्ते। बताइए, कहाँ जाना है?",
+        "en": "Hello. Where would you like to go?",
     },
     "ask_dest": {
         "bn": "কোন স্টেশনে যাবেন?",
-        "hi": "किस स्टेशन जाना है?",
-        "en": "Which station would you like to go to?",
+        "hi": "आपको किस स्टेशन जाना है?",
+        "en": "Which station are you going to?",
     },
     "ask_count": {
-        "bn": "কটা টিকিট লাগবে?",
+        "bn": "কটা টিকিট দেব?",
         "hi": "कितने टिकट चाहिए?",
-        "en": "How many tickets do you need?",
+        "en": "How many tickets?",
     },
     "ask_journey": {
-        "bn": "সিঙ্গেল না রিটার্ন?",
-        "hi": "सिंगल चाहिए या रिटर्न?",
+        "bn": "শুধু যাওয়ার টিকিট, না যাওয়া-আসার?",
+        "hi": "सिर्फ़ जाने का टिकट, या आने-जाने का?",
         "en": "Single or return?",
     },
     "shall_i_print": {
-        "bn": "ঠিক আছে? টিকিট ছাপাব?",
-        "hi": "ठीक है? टिकट छाप दूँ?",
-        "en": "Shall I print the ticket?",
+        "bn": "টিকিট কাটব?",
+        "hi": "टिकट निकाल दूँ?",
+        "en": "Shall I print it?",
     },
     "pay": {
-        "bn": "দয়া করে ইউপিআই দিয়ে টাকা দিন।",
-        "hi": "कृपया यूपीआई से भुगतान करें।",
-        "en": "Please pay by UPI.",
+        "bn": "এবার ইউপিআই দিয়ে টাকাটা দিয়ে দিন।",
+        "hi": "अब यूपीआई से पैसे दे दीजिए।",
+        "en": "Please pay by UPI now.",
     },
     "thanks": {
-        "bn": "আপনার টিকিট নিন। ধন্যবাদ!",
-        "hi": "अपना टिकट ले लीजिए। धन्यवाद!",
-        "en": "Please take your ticket. Thank you!",
+        "bn": "টিকিটটা নিয়ে নিন। আপনার যাত্রা শুভ হোক।",
+        "hi": "अपना टिकट ले लीजिए। आपकी यात्रा शुभ हो।",
+        "en": "Please take your ticket. Have a good journey.",
     },
     "sorry_repeat": {
-        "bn": "দুঃখিত, আবার বলবেন?",
-        "hi": "माफ़ कीजिए, फिर से बोलिए।",
-        "en": "Sorry, could you say that again?",
+        "bn": "বুঝতে পারলাম না। আর একবার বলবেন?",
+        "hi": "मैं समझ नहीं पाई। एक बार फिर बोलिए।",
+        "en": "Sorry, I did not catch that. Please say it again.",
     },
     "cancelled": {
-        "bn": "ঠিক আছে, বাতিল করা হয়েছে।",
-        "hi": "ठीक है, रद्द कर दिया।",
-        "en": "Okay, cancelled.",
+        "bn": "ঠিক আছে, বাতিল করে দিলাম।",
+        "hi": "ठीक है, रद्द कर दिया है।",
+        "en": "All right, I have cancelled it.",
     },
     "not_served": {
-        "bn": "দুঃখিত, এখান থেকে ওই স্টেশনের টিকিট হয় না।",
-        "hi": "माफ़ कीजिए, यहाँ से उस स्टेशन का टिकट नहीं मिलता।",
-        "en": "Sorry, tickets to that station are not sold here.",
+        "bn": "এই স্টেশন থেকে ওখানকার টিকিট দিতে পারছি না।",
+        "hi": "इस स्टेशन से वहाँ का टिकट नहीं दे सकती।",
+        "en": "I cannot sell a ticket to that station from here.",
     },
     "help": {
-        "bn": "বলুন কোথায় যাবেন আর কটা টিকিট। যেমন, বারাসাত, দুটো রিটার্ন।",
-        "hi": "बोलिए कहाँ जाना है और कितने टिकट। जैसे, बारासात, दो रिटर्न।",
-        "en": "Just say where you want to go and how many tickets. For example, Barasat, two return.",
+        "bn": "কোথায় যাবেন আর কটা টিকিট লাগবে, সেটা বলুন। যেমন, বারাসাত, দুটো রিটার্ন টিকিট।",
+        "hi": "बताइए कहाँ जाना है और कितने टिकट चाहिए। जैसे, बारासात, दो रिटर्न टिकट।",
+        "en": "Tell me where you are going and how many tickets. For example, Barasat, two return tickets.",
     },
     "platform_is": {
-        "bn": "প্ল্যাটফর্ম নম্বর",
-        "hi": "प्लेटफ़ॉर्म नंबर",
-        "en": "The platform is number",
+        "bn": "ট্রেন ছাড়বে",
+        "hi": "ट्रेन मिलेगी",
+        "en": "your train leaves from",
     },
     "not_valid": {
-        "bn": "দুঃখিত, এক থেকে ছটা টিকিট হবে।",
-        "hi": "माफ़ कीजिए, एक से छह टिकट ही मिल सकते हैं।",
-        "en": "Sorry, you can buy one to six tickets.",
+        "bn": "একবারে ছটা পর্যন্ত টিকিট দিতে পারি।",
+        "hi": "एक बार में छह टिकट तक दे सकती हूँ।",
+        "en": "I can give up to six tickets at a time.",
     },
 }
 
@@ -128,28 +133,28 @@ def load_stations():
 def tickets_text(lang, n, journey):
     w = COUNT_WORDS[lang][n]
     if lang == "bn":
-        j = "সিঙ্গেল" if journey == "single" else "রিটার্ন"
-        return f"{w} {j} টিকিট"
+        j = "সিঙ্গল" if journey == "single" else "রিটার্ন"
+        return f"{w} {j} টিকিট।"
     if lang == "hi":
         j = "सिंगल" if journey == "single" else "रिटर्न"
-        return f"{w} {j} टिकट"
+        return f"{w} {j} टिकट।"
     j = "single" if journey == "single" else "return"
-    return f"{w} {j} {'ticket' if n == 1 else 'tickets'}"
+    return f"{w} {j} {'ticket' if n == 1 else 'tickets'}."
 
 
 def fare_text(lang, n):
     if lang == "bn":
-        return f"মোট {str(n).translate(BN_DIGITS)} টাকা"
+        return f"মোট ভাড়া {str(n).translate(BN_DIGITS)} টাকা।"
     if lang == "hi":
-        return f"कुल {str(n).translate(HI_DIGITS)} रुपये"
-    return f"{n} rupees in total"
+        return f"कुल किराया {str(n).translate(HI_DIGITS)} रुपये।"
+    return f"The total fare is {n} rupees."
 
 
 def build_table():
     table = {lang: {} for lang in VOICES}
     for sid, names in load_stations().items():
         for lang in VOICES:
-            table[lang][f"station_{sid}"] = names[lang]
+            table[lang][f"station_{sid}"] = {"bn": names["bn"] + " যাওয়ার", "hi": names["hi"] + " के लिए", "en": "To " + names["en"] + ","}[lang]
     for oid, names in ORIGINS.items():
         for lang in VOICES:
             table[lang][f"origin_{oid}"] = names[lang]
@@ -160,7 +165,8 @@ def build_table():
         for fare in range(5, 305, 5):
             table[lang][f"fare_{fare}"] = fare_text(lang, fare)
         for p in range(1, 11):
-            table[lang][f"platform_{p}"] = PLATFORM_WORDS[lang][p]
+            w = PLATFORM_WORDS[lang][p]
+            table[lang][f"platform_{p}"] = {"bn": f"{w} নম্বর প্ল্যাটফর্ম থেকে।", "hi": f"प्लेटफ़ॉर्म नंबर {w} पर।", "en": f"platform {w}."}[lang]
         for key, texts in FIXED.items():
             table[lang][key] = texts[lang]
     return table

@@ -21,6 +21,8 @@
     </div>
   </header>
 
+  <p class="proto"><b data-t="proto">Working prototype</b> <span data-t="protoText">Made for the Round 2 selection. The finale version will run on Google Cloud speech and language services.</span></p>
+
   <main>
     <section class="speak">
       <h1 id="prompt">কোথায় যাবেন?</h1>
@@ -32,27 +34,27 @@
         <span id="talk-label">বলুন</span>
       </button>
 
-      <p class="heard-label">You said</p>
+      <p class="heard-label" data-t="youSaid">You said</p>
       <p id="heard" aria-live="polite">&nbsp;</p>
       <div id="notice" role="alert" hidden></div>
     </section>
 
     <section class="board" aria-live="polite">
-      <p class="board-title">Your ticket</p>
+      <p class="board-title" data-t="yourTicket">Your ticket</p>
       <dl>
-        <div data-slot="dest"><dt>To</dt><dd id="s-dest">·····</dd></div>
-        <div data-slot="count"><dt>Tickets</dt><dd id="s-count">··</dd></div>
-        <div data-slot="journey"><dt>Journey</dt><dd id="s-journey">·····</dd></div>
-        <div data-slot="fare"><dt>Fare (indicative)</dt><dd id="s-fare">₹ ··</dd></div>
+        <div data-slot="dest"><dt data-t="to">To</dt><dd id="s-dest">·····</dd></div>
+        <div data-slot="count"><dt data-t="tickets">Tickets</dt><dd id="s-count">··</dd></div>
+        <div data-slot="journey"><dt data-t="journey">Journey</dt><dd id="s-journey">·····</dd></div>
+        <div data-slot="fare"><dt data-t="fare">Fare (indicative)</dt><dd id="s-fare">₹ ··</dd></div>
       </dl>
       <p id="reply"></p>
 
       <div id="pay" hidden>
         <canvas id="qr" width="168" height="168" aria-label="Sample payment pattern, not a real QR code"></canvas>
         <div>
-          <p class="pay-title">Pay <span id="pay-total"></span></p>
-          <p>Sample payment. This is not a real UPI code and no money moves.</p>
-          <button id="pay-done" type="button">Simulate UPI payment</button>
+          <p class="pay-title"><span data-t="pay">Pay</span> <span id="pay-total"></span></p>
+          <p data-t="payNote">Sample payment. This is not a real UPI code and no money moves.</p>
+          <button id="pay-done" type="button" data-t="payDone">Simulate UPI payment</button>
         </div>
       </div>
 
@@ -61,24 +63,29 @@
         <p class="t-brand">BoloTicket · unreserved</p>
         <p class="t-route"><span id="t-from"></span><i></i><span id="t-to"></span></p>
         <dl class="t-grid">
-          <div><dt>Passengers</dt><dd id="t-count"></dd></div>
-          <div><dt>Journey</dt><dd id="t-journey"></dd></div>
-          <div><dt>Fare</dt><dd id="t-fare"></dd></div>
-          <div><dt>Issued</dt><dd id="t-time"></dd></div>
+          <div><dt data-t="passengers">Passengers</dt><dd id="t-count"></dd></div>
+          <div><dt data-t="journey">Journey</dt><dd id="t-journey"></dd></div>
+          <div><dt data-t="fare">Fare</dt><dd id="t-fare"></dd></div>
+          <div><dt data-t="issued">Issued</dt><dd id="t-time"></dd></div>
         </dl>
-        <p class="t-foot">Prototype sample. Not valid for travel. No <span id="t-no"></span></p>
+        <p class="t-foot"><span data-t="ticketNote">Prototype sample. Not valid for travel.</span> <span id="t-no"></span></p>
       </article>
-      <button id="again" type="button" hidden>Next passenger</button>
+      <button id="again" type="button" data-t="again" hidden>Next passenger</button>
     </section>
   </main>
 
+  <section class="stations">
+    <h2 data-t="stations">Stations in this prototype</h2>
+    <ul id="station-list"></ul>
+  </section>
+
   <footer>
     <form id="typed">
-      <label for="typed-text">Microphone not working? Type the sentence:</label>
+      <label for="typed-text" data-t="typedLabel">Microphone not working? Type the sentence:</label>
       <input id="typed-text" autocomplete="off" placeholder="Barasat, two return tickets">
       <button type="submit">Send</button>
     </form>
-    <p>Prototype. Payment and tickets are simulated, fares are indicative, platforms are sample data. Speech recognition needs Chrome and an internet connection.</p>
+    <p data-t="foot">Prototype. Payment and tickets are simulated, fares are indicative, platforms are sample data. Speech recognition needs Chrome and an internet connection.</p>
   </footer>
   <script type="module" src="js/app.js"></script>
 </body>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { Dialog } from '../public/js/dialog.js';
 import { CLIP_TEXT } from '../public/js/clips.js';
-import { STATIONS, ORIGINS } from '../public/js/data.js';
+import { STATIONS, ORIGINS, findStation } from '../public/js/data.js';
 
 let passed = 0;
 function test(name, fn) {
@@ -111,6 +111,16 @@ test('more than six tickets is never accepted', () => {
   d.hear('Barasat 10 return tickets');
   assert.equal(d.slots.count, null);
   assert.equal(d.state, 'listening');
+});
+
+test('a station outside the list is named as unknown', () => {
+  const d = start();
+  assert.deepEqual(d.hear('Delhi two tickets').say, ['ask_dest']);
+  assert.deepEqual(d.hear('Delhi two tickets').say, ['unknown_station']);
+});
+
+test('every station is found by its own name in all three scripts', () => {
+  for (const s of STATIONS) for (const n of Object.values(s.names)) assert.equal(findStation(n)?.id, s.id, n);
 });
 
 test('three misses end the session', () => {

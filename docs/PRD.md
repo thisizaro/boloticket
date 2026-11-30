@@ -10,6 +10,10 @@ Kolkata suburban stations such as Sealdah and Howrah have ticket vending machine
 
 People buying unreserved local-train tickets who find reading the screen hard: older passengers, people with little schooling, and first-time visitors. First setting: busy Sealdah and Howrah division stations.
 
+## Status
+
+This is the Round 2 selection prototype: one flow, end to end. The full version is planned for the finale on Google Cloud (Speech-to-Text, Vertex AI, Text-to-Speech, Cloud Run). None of that is built yet.
+
 ## The one core flow
 
 Press one button, say "Barasat, two return tickets", hear it repeated with the fare, say yes, pay, take the ticket.
