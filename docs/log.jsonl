@@ -26,3 +26,4 @@
 {"time": "2026-11-30T23:01:03+05:30", "type": "decision", "what": "Assume one single ticket when not told, always read back", "why": "Fewer questions means fewer recognition errors; user can correct by voice"}
 {"time": "2026-11-30T23:01:55+05:30", "type": "action", "what": "Live on boloticket.vercel.app and checked in Chrome; gh-pages branch deleted; app frozen at 23:02", "why": ""}
 {"time": "2026-11-30T23:12:03+05:30", "type": "incident", "what": "Video render cut the machine's Hindi fare and other lines short", "why": "Let each line finish; re-rendered at 2:38, fully decoded, frames checked"}
+{"time": "2026-11-30T23:21:07+05:30", "type": "action", "what": "YouTube video checked: unlisted, 2:39, opens without login. Submission form being filled and submitted in the user's browser at their request", "why": ""}
