@@ -22,9 +22,9 @@ Press one button, say "Barasat, two return tickets", hear it repeated with the f
 
 | # | Requirement | Must / nice |
 |---|---|---|
-| 1 | Start with one large button, then speak in Bengali, Hindi or English | Must |
+| 1 | Start with one large button, or with a language button, then speak in Bengali, Hindi or English | Must |
 | 2 | Work out destination, number of tickets, single or return from one sentence | Must |
-| 3 | Ask by voice only for what is missing | Must |
+| 3 | Ask for the station if it is missing; assume one single ticket if not told, and read it back | Must |
 | 4 | Say the request and fare back in the speaker's language | Must |
 | 5 | Accept spoken yes, no and corrections ("no, three tickets") | Must |
 | 6 | Payment step (simulated) and a printed ticket marked SAMPLE | Must |

@@ -1,8 +1,17 @@
 // The conversation: what to do and say after each sentence. No DOM, no audio, so it can be tested.
 import { STATIONS, fareFor } from './data.js';
-import { parse } from './nlu.js';
+import { parse, soundsLikeYes, soundsLikeNo } from './nlu.js';
 
 export const MAX_TICKETS = 6;
+// More tickets than the machine sells at once: ask again, never quietly turn ten into one.
+const MANY = /(^|\s)(seven|eight|nine|ten|eleven|twelve|saat|aath|das|dosh|সাত|সাতটা|আট|আটটা|নটা|দশ|দশটা|सात|आठ|नौ|दस)(\s|$)/;
+function tooMany(text) {
+  const t = String(text).toLowerCase()
+    .replace(/[০-৯]/g, (c) => String(c.charCodeAt(0) - 0x09e6))
+    .replace(/[०-९]/g, (c) => String(c.charCodeAt(0) - 0x0966))
+    .replace(/[.,!?।]/g, ' ');
+  return MANY.test(t) || (t.match(/\d+/g) || []).some((n) => Number(n) > MAX_TICKETS);
+}
 const stationById = (id) => STATIONS.find((s) => s.id === id) || null;
 
 export class Dialog {
@@ -44,7 +53,18 @@ export class Dialog {
       if (p.intent === 'unknown') return 0;
       return 1 + Object.keys(p.slots || {}).length + (p.slots?.destId ? 1 : 0);
     };
-    return parsed.reduce((best, p) => (score(p) > score(best) ? p : best), parsed[0]);
+    const best = parsed.reduce((a, p) => (score(p) > score(a) ? p : a), parsed[0]);
+    if (this.state === 'confirming' && !best.slots?.destId && !best.slots?.journey) {
+      if (texts.some(soundsLikeNo)) return { ...best, intent: 'no' };
+      if (texts.some(soundsLikeYes)) return { ...best, intent: 'yes', slots: {} };
+    }
+    // The engine may get the station right in one guess and the number in another.
+    if (best.intent === 'book') {
+      const slots = { ...best.slots };
+      for (const p of parsed) for (const k of ['destId', 'count', 'journey']) if (slots[k] == null && p.slots?.[k] != null) slots[k] = p.slots[k];
+      return { ...best, slots };
+    }
+    return best;
   }
 
   hear(input) {
@@ -74,7 +94,7 @@ export class Dialog {
         return this.refuse();
       case 'book':
       case 'fare':
-        return this.fill(heard.slots || {});
+        return this.fill({ ...heard.slots, ...(heard.slots?.count == null && tooMany(texts[0]) ? { count: 99 } : {}) });
       default:
         return this.miss(true);
     }
@@ -114,8 +134,9 @@ export class Dialog {
   advance() {
     // Asked for a station and still none recognised: say it is not in the list.
     if (!this.slots.destId) return this.next([this.asked === 'destId' ? 'unknown_station' : 'ask_dest'], 'destId');
-    if (!this.slots.count) return this.next(['ask_count'], 'count');
-    if (!this.slots.journey) return this.next(['ask_journey'], 'journey');
+    // Like a clerk: one single ticket unless told otherwise. It is read back, so it can be corrected.
+    if (!this.slots.count) this.slots.count = 1;
+    if (!this.slots.journey) this.slots.journey = 'single';
     if (!this.fare) return this.next(['not_served', 'ask_dest'], 'destId');
     this.state = 'confirming';
     this.asked = 'confirm';

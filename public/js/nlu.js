@@ -10,10 +10,10 @@ function renorm(re) { return new RegExp(normalizeText(re.source), re.flags); }
 // ---- count words (1-6). "ambiguous" ones need a ticket/journey word next to them. ----
 const COUNT_WORDS = {
   1: 'one ek ekta ekti ekkhana একটা একটি একটে এক একখানা एक एकटा वन ওয়ান',
-  2: 'two duto dui duti dutho duita dujon dutu দুটো দুটি দুই দুটা দুইটা দু দুজন দো दो दुइ दू दुगना टू টু दोनों',
-  3: 'three teen tin tinte tinta tinti tinjon তিন তিনটে তিনটা তিনটি তিনজন তীন तीन तिन थ्री থ্রি তিনো',
-  4: 'four char chaar charte charta chari charjon চার চারটে চারটা চারটি চারজন चार फोर ফোর',
-  5: 'five panch paanch pach pachta pachti panchjon পাঁচ পাঁচটা পাঁচটি পাঁচটে পাচ পাঁচজন পান্চ पाँच पांच पाच फाइव ফাইভ',
+  2: 'two দুখানা দুখানি দুইখানা দুইজন দুজনের duto dui duti dutho duita dujon dutu দুটো দুটি দুই দুটা দুইটা দু দুজন দো दो दुइ दू दुगना टू টু दोनों',
+  3: 'three তিনখানা তিনজনের teen tin tinte tinta tinti tinjon তিন তিনটে তিনটা তিনটি তিনজন তীন तीन तिन थ्री থ্রি তিনো',
+  4: 'four চারখানা চারজনের char chaar charte charta chari charjon চার চারটে চারটা চারটি চারজন चार फोर ফোর',
+  5: 'five পাঁচখানা panch paanch pach pachta pachti panchjon পাঁচ পাঁচটা পাঁচটি পাঁচটে পাচ পাঁচজন পান্চ पाँच पांच पाच फाइव ফাইভ',
   6: 'six chhoy choy chhe che chhoyta chhota chhe chhoti ছয় ছয়টা ছটা ছটি ছয়টি ছ ছে छह छः छे छ: सिक्स সিক্স',
 };
 const COUNT_MAP = new Map();
@@ -26,6 +26,8 @@ const AMBIGUOUS_TWO = set('do to too tu');
 let TICKET_RE = /^(tickets?|tiket|tikit|tikot|tikkat|tickit|tkt|টিকিট|টিকেট|টিকিটের|টিকিটে|टिकट|टिकिट|टिकेट|टिकटें|टिकटे)/;
 const isTicketWord = (t) => !!t && TICKET_RE.test(t);
 const MONEY = set('rupees rupee rupaye rs taka tk টাকা रुपये रुपया रुपए ₹ rupiya');
+const PEOPLE = set('लोग जने जन व्यक्ति লোগ জনে people persons log');
+const GIVE_STEM = set('दे काट निकाल बना कर छाप দে কাট নিকাল বনা কর de kaat nikal bana kar');
 const JOURNEY_WORDS = set('return single রিটার্ন रिटर्न');
 
 // ---- journey ----
@@ -35,7 +37,7 @@ let RETURN_RE = new RegExp(
     '\\b(jawa|jaoa|jaua|jaowa|yawa)\\s*(asha|aasha|ashha)\\b', '\\b(asha|aasha)\\s*(jawa|jaoa|jaua|jaowa)\\b',
     '\\b(aana|ana|aane)\\s*(jaana|jana|jaane)\\b', '\\b(jaana|jana|jaane)\\s*(aana|ana|aane)\\b',
     '\\bto and fro\\b', '\\bboth ways?\\b', '\\bup\\s*down\\b',
-    'রিটার্ন', 'রিটার্ণ', 'ফেরত', 'ফিরতি', 'ওয়াপসি', 'ওয়াপস',
+    '\\band\\s*back\\b', '\\bcome\\s*back\\b', '\\bboth\\s*sides?\\b', 'আপ\\s*ডাউন', 'যাবো?\\s*আসবো?', 'ফেরার', 'ফিরে\s*আস', 'ফিরব', 'যাওয়া\\s*ফেরা', 'दोनों\\s*तरफ', 'अप\\s*डाउन', 'जाना\\s*(और|व)\\s*आना', 'जाने\\s*(और|व)?\\s*आने', 'आना\\s*(और|व)\\s*जाना', 'রিটার্ন', 'রিটার্ণ', 'ফেরত', 'ফিরতি', 'ওয়াপসি', 'ওয়াপস',
     'যাওয়া\\s*আসা', 'আসা\\s*যাওয়া', 'যেতে\\s*আসতে', 'যাওয়া\\s*আসার',
     'रिटर्न', 'रीटर्न', 'वापसी', 'वापिसी', 'वापस', 'आना\\s*जाना', 'आने\\s*जाने', 'जाना\\s*आना', 'आना\\s*जाना',
   ].join('|'),
@@ -146,7 +148,9 @@ function extractCount(tokens, state) {
     } else if (COUNT_MAP.has(tok)) {
       n = COUNT_MAP.get(tok);
       // Hindi/Bengali "do" can mean "give": "ticket do" -> not a count
-      if ((tok === 'দো' || tok === 'दो') && isTicketWord(prev) && !isTicketWord(next)) n = null;
+      if ((tok === 'দো' || tok === 'दो') && isTicketWord(prev) && !isTicketWord(next) && !PEOPLE.has(next)) n = null;
+      // "काट दो", "दे दो", "बना दो": the verb, not the number
+      if ((tok === 'দো' || tok === 'दो') && GIVE_STEM.has(prev)) n = null;
       if (MONEY.has(next)) n = null;
       // "ছ" / "ছে" / "che" "chhe" are short: need a ticket word around to count
       if (['ছ', 'ছে', 'che', 'chhe', 'छे', 'দু'].includes(tok) && !(isTicketWord(next) || isTicketWord(next2))) n = null;
@@ -234,4 +238,22 @@ export function parse(text, ctx = { lang: 'bn', state: 'listening' }) {
   if (firstYes >= 0) return out('yes');
   if (tokens.some((t) => BOOK_VERB.has(t))) return out('book', slots);
   return out('unknown');
+}
+
+// ---- "yes" without the word yes: "কেটে দাও", "निकाल दो", "go ahead". Only used while confirming. ----
+const AFFIRM = [
+  /(কেটে|করে|দিয়ে|ছেপে|ছাপিয়ে|বের করে)\s*(দাও|দিন|দেন|দে)/, /^(দিন|দাও|দেন|ছাপান|ছাপাও|কাটুন|কাটো|কাটেন|হুম|হুঁ|আচ্ছা|একদম)( |$)/,
+  /(काट|निकाल|बना|छाप|कर|दे)\s*(दो|दीजिए|दीजिये|दें|दे)/, /^(हम्म|अच्छा|बिल्कुल|दीजिए|दे दो)( |$)/,
+  /\b(go ahead|print it|do it|fine|perfect|alright|all right|kete dao|kore dao|diye din|nikal do|kaat do|bana do|kar do|accha|achha|hmm)\b/,
+];
+const NEGATIVE = /(^|\s)(না|নয়|নাহ|ভুল|नहीं|नही|ना|मत|गलत|no|not|don'?t|nahi|nahin|na|wrong)(\s|$)/;
+
+export function soundsLikeYes(text) {
+  const t = String(text).normalize('NFC').toLowerCase().replace(/[.,!?।]/g, ' ').replace(/\s+/g, ' ').trim();
+  return !NEGATIVE.test(t) && AFFIRM.some((re) => re.test(t) || re.test(t.normalize('NFD')));
+}
+
+/** A bare refusal such as "not that". */
+export function soundsLikeNo(text) {
+  return /\b(not (that|this|right)|dont|don't)\b/.test(String(text).toLowerCase());
 }

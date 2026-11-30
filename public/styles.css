@@ -21,7 +21,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1
 .speak { display: flex; flex-direction: column; align-items: center; text-align: center; }
 h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.15; }
 #prompt-sub { color: var(--muted); font-size: 18px; margin-top: 6px; }
-#talk { position: relative; width: 216px; height: 216px; border-radius: 50%; border: 0; background: var(--signal); color: var(--deep); margin: 34px 0 26px; display: grid; place-content: center; justify-items: center; gap: 6px; font-size: 26px; font-weight: 700; transition: transform .15s; }
+#talk { position: relative; width: 180px; height: 180px; border-radius: 50%; border: 0; background: var(--signal); color: var(--deep); margin: 20px 0 14px; display: grid; place-content: center; justify-items: center; gap: 6px; font-size: 26px; font-weight: 700; transition: transform .15s; }
 #talk:active { transform: scale(.96); }
 #talk svg { width: 78px; height: 78px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 #talk:disabled { filter: grayscale(.7); cursor: default; }
@@ -82,3 +82,5 @@ body[data-unknown="yes"] .stations ul { color: var(--paper); }
 body[data-unknown="yes"] .stations { outline: 3px solid var(--signal); outline-offset: -8px; border-radius: 14px; padding-top: 18px; }
 main { padding-bottom: 14px; }
 .board { min-height: 400px; }
+.langs button { font-size: 20px; padding: 10px 22px; }
+.langs { margin-bottom: 12px; }

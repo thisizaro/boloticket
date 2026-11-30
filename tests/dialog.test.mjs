@@ -31,12 +31,18 @@ for (const [lang, [order, yes]] of Object.entries(sentences)) {
   });
 }
 
-test('asks only for what is missing', () => {
+test('assumes one single ticket and reads it back', () => {
   const d = start();
-  assert.deepEqual(d.hear('Barasat').say, ['ask_count']);
-  assert.deepEqual(d.hear('two').say, ['ask_journey']);
-  d.hear('return');
+  const reply = d.hear('Barasat');
   assert.equal(d.state, 'confirming');
+  assert.ok(reply.say.includes('tickets_1_single'));
+  d.hear('two return');
+  assert.deepEqual(d.slots, { destId: 'barasat', count: 2, journey: 'return' });
+});
+
+test('asks for the station when it is missing', () => {
+  const d = start();
+  assert.deepEqual(d.hear('two tickets').say, ['ask_dest']);
 });
 
 test('correction keeps the rest', () => {
@@ -98,17 +104,9 @@ test('a short answer keeps the language', () => {
   assert.equal(d.lang, 'en');
 });
 
-test('bare "do" counts as two only when the machine asked how many', () => {
-  const d = start();
-  d.lang = 'hi';
-  d.hear('Barasat jana hai');
-  d.hear('do');
-  assert.equal(d.slots.count, 2);
-});
-
 test('more than six tickets is never accepted', () => {
   const d = start();
-  d.hear('Barasat 10 return tickets');
+  assert.deepEqual(d.hear('Barasat 10 return tickets').say, ['not_valid', 'ask_count']);
   assert.equal(d.slots.count, null);
   assert.equal(d.state, 'listening');
 });

@@ -4,7 +4,7 @@ Buy a local train ticket by speaking. Press one button, say "Barasat, two return
 
 Built by team AllThingsGo for India Runs on Voice (Scaler x Wispr Flow). Theme: public infrastructure and civic services.
 
-Live link: see the repository description. Open it in Chrome.
+Live: https://boloticket.vercel.app (open in Chrome)
 
 ## Run it
 
@@ -26,7 +26,7 @@ Without Docker: `python server.py` (Python 3.9 or newer, nothing to install).
 | Correction | "no, three tickets" |
 | Question | "which platform for Barasat?" |
 
-Choose the language the microphone listens in at the top right. No microphone? Type the same sentence at the bottom.
+Press the language button you will speak in; it starts the conversation. If you only say the station, it assumes one single ticket and reads that back. No microphone? Type the same sentence at the bottom.
 
 ## This is a prototype
 
@@ -51,7 +51,7 @@ For the finale we plan to build the full version on Google Cloud, with a proper 
 ## Tests
 
 ```
-docker run --rm -v "$PWD:/w" -w /w node:22-alpine sh -c "node tests/nlu.test.mjs && node tests/dialog.test.mjs"
+docker run --rm -v "$PWD:/w" -w /w node:22-alpine sh -c "node tests/nlu.test.mjs && node tests/dialog.test.mjs && node tests/natural.test.mjs"
 ```
 
 ## Where things are

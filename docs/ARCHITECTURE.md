@@ -20,9 +20,9 @@ flowchart LR
 stateDiagram-v2
   [*] --> idle
   idle --> listening: press button
-  listening --> asking: something missing
+  listening --> asking: no station heard
   asking --> listening: ask by voice
-  listening --> confirming: all slots known
+  listening --> confirming: station known, defaults read back
   confirming --> confirming: correction
   confirming --> paying: yes
   confirming --> listening: no

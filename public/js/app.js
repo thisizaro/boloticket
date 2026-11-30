@@ -12,6 +12,7 @@ const dialog = new Dialog(params.get('origin') || 'sealdah');
 let micLang = params.get('lang') || 'bn';
 let session = null;
 let turn = 0;
+let quietTurns = 0;
 let shown = {};
 
 function setSlot(name, value, empty) {
@@ -130,6 +131,12 @@ async function openMic() {
   if (mine !== turn) return;
   setMic(false);
   $('heard').classList.remove('interim');
+  // Silence is not a mistake: listen again before saying anything.
+  if (error === 'silence' && quietTurns < 2) {
+    quietTurns += 1;
+    return openMic();
+  }
+  quietTurns = 0;
   if (error && error !== 'silence') {
     notice(SPEECH_ERRORS[error] || 'Speech recognition stopped. Please press the button again.');
     return;
@@ -167,10 +174,18 @@ $('talk').addEventListener('click', () => {
 
 for (const b of document.querySelectorAll('.langs button')) {
   b.addEventListener('click', () => {
+    // Choosing a language also starts the conversation in it, so nobody speaks Hindi to a Bengali ear.
     micLang = b.dataset.lang;
-    if (dialog.state === 'idle') dialog.lang = micLang;
+    turn += 1;
+    quietTurns = 0;
+    stopVoice();
     stopListening();
-    render();
+    notice('');
+    dialog.reset();
+    dialog.lang = micLang;
+    $('heard').textContent = '\u00a0';
+    if (!speechSupported && !demo) { render(); return notice(SPEECH_ERRORS.unsupported); }
+    respond(dialog.start());
   });
 }
 
