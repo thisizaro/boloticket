@@ -194,7 +194,10 @@ export function parse(text, ctx = { lang: 'bn', state: 'listening' }) {
   // Re-tokenise the remainder for counting (remove journey phrases but keep return-ish tokens harmlessly).
   const countTokens = working.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
 
-  const station = findStation(raw);
+  // A later mention wins, so "no not Barasat, Habra" resolves to Habra.
+  let station = null;
+  for (const seg of raw.split(/[,;।]+/)) station = findStation(seg) || station;
+  station = station || findStation(raw);
   const hasTicket = tokens.some(isTicketWord);
 
   if (CANCEL_RE.test(norm)) return out('cancel');

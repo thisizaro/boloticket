@@ -10,3 +10,8 @@
 {"time": "2026-11-30T22:33:07+05:30", "type": "incident", "what": "Reply language flipped when the passenger answered haan in an English conversation", "why": "Fixed: yes, no and cancel keep the current language; test added"}
 {"time": "2026-11-30T22:33:07+05:30", "type": "decision", "what": "Deck review: removed unopened newspaper figures and a claim about on-screen slot buttons", "why": "Deck must describe the same product and cite only sources that were opened"}
 {"time": "2026-11-30T22:34:20+05:30", "type": "incident", "what": "Wrong clip played after payment (one to six tickets message)", "why": "Found on screen check; fixed, ticket view now hides the order rows"}
+{"time": "2026-11-30T22:35:54+05:30", "type": "action", "what": "Chrome reopened by user; checking Vercel sign-in to deploy the live link", "why": ""}
+{"time": "2026-11-30T22:36:21+05:30", "type": "action", "what": "Opened vercel.com/new: signed in, but importing needs a new GitHub permission; nothing clicked", "why": "Will not grant access without asking"}
+{"time": "2026-11-30T22:36:21+05:30", "type": "decision", "what": "Live link on GitHub Pages from a gh-pages branch made from public/", "why": "No new access, HTTPS for the microphone, no cold start"}
+{"time": "2026-11-30T22:37:57+05:30", "type": "action", "what": "Live link up at thisizaro.github.io/boloticket; parser 78/78 and dialog 16/16 rerun; all fares checked, none clipped", "why": ""}
+{"time": "2026-11-30T22:37:57+05:30", "type": "decision", "what": "Fares stay labelled indicative", "why": "Search found no official fare table; some listed fares may differ from real ones"}

@@ -42,7 +42,7 @@ OUT = ROOT / "BoloTicket-demo.mp4"
 
 W, H, FPS = 1280, 720, 30
 VOICE = "en-IN-PrabhatNeural"
-UI_VIEW = {"width": 1600, "height": 900}  # recorded at 0.8 scale into 1280x720
+UI_VIEW = {"width": W, "height": H}
 
 LABEL_SCRIPTED = "Scripted input for the demo"
 LABEL_SCRIPTED_WITH_LIVE = "Scripted input for the demo; mic recognition shown live in the live clip"
@@ -66,6 +66,9 @@ HI_YES = "हाँ"
 # ---------------------------------------------------------------------------------------
 # helpers
 # ---------------------------------------------------------------------------------------
+
+
+NL = chr(10)
 
 
 def ff(*args):
@@ -344,31 +347,37 @@ def build_card_scene(scene):
 
 UI_SCENES = {
     "bn": [
-        ("narr", "One big button. Press it, and say where you are going, in Bengali."),
+        ("narr", "One big button."),
         ("click", "#talk"),
-        ("wait", 0.5),
+        ("clips", 'The app asks in Bengali: "Where will you go?"'),
+        ("narr", "Say it in Bengali: Barasat, two return tickets."),
         ("say", BN_ORDER),
-        ("clips",),
-        ("narr", "It says the request back in Bengali, with the fare. Say yes."),
+        ("wait", 0.5),
+        ("clips", 'It answers in Bengali: "Barasat, two return tickets, 40 rupees in all. Is that right? Shall I print?"'),
+        ("narr", "Say yes."),
         ("say", BN_YES),
-        ("clips",),
-        ("narr", "Pay, and the ticket prints. Payment here is simulated."),
+        ("wait", 0.4),
+        ("clips", "It asks for payment. Payment is simulated."),
         ("click", "#pay-done"),
-        ("wait", 2.6),
+        ("narr", "The ticket prints, marked SAMPLE."),
+        ("wait", 0.8),
     ],
     "hi": [
-        ("narr", "Now Hindi. Same button, same one sentence."),
+        ("narr", "Now Hindi."),
         ("click", "#talk"),
-        ("wait", 0.4),
+        ("clips", 'The app asks in Hindi: "Where to?"'),
         ("say", HI_ORDER),
-        ("clips",),
+        ("wait", 0.5),
+        ("clips", 'It answers in Hindi: "Barasat, two return tickets, 40 rupees. Is that right? Shall I print?"'),
         ("narr", "Wrong number? Just say so."),
         ("say", HI_CORR),
-        ("clips",),
+        ("wait", 0.5),
+        ("clips", 'It listens: "Barasat, three return tickets, 60 rupees. Is that right?"'),
         ("say", HI_YES),
-        ("clips",),
+        ("wait", 0.4),
+        ("clips", "Payment is simulated."),
         ("click", "#pay-done"),
-        ("wait", 2.4),
+        ("wait", 2.2),
     ],
 }
 
@@ -384,9 +393,9 @@ OVERLAY_JS = """
 (label)=>{
  const s=document.createElement('style');
  s.textContent=`#vo-band{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#071d40;border-top:7px solid #FFC629;
-   padding:12px 48px 18px;font-family:"Segoe UI","Nirmala UI",sans-serif;pointer-events:none}
-  #vo-label{color:#FFC629;font-size:22px;font-weight:700;letter-spacing:.5px;margin-bottom:6px}
-  #vo-cap{color:#FFF8E7;font-size:40px;font-weight:700;line-height:1.2;min-height:48px}
+   padding:10px 40px 14px;min-height:140px;font-family:"Segoe UI","Nirmala UI",sans-serif;pointer-events:none}
+  #vo-label{color:#FFC629;font-size:19px;font-weight:700;letter-spacing:.5px;margin-bottom:6px}
+  #vo-cap{color:#FFF8E7;font-size:34px;font-weight:700;line-height:1.2}
   #vo-cap em{color:#FFC629;font-style:normal}`;
  document.head.appendChild(s);
  const b=document.createElement('div');b.id='vo-band';
@@ -428,7 +437,7 @@ async def record_ui(scene, steps, base, label):
             await ctx.add_init_script(HOOK_JS)
             pg = await ctx.new_page()
             await pg.goto(base, wait_until="load")
-            await pg.wait_for_function("window.BoloTicket && window.BoloTicket.say", timeout=15000)
+            await pg.wait_for_function("!!(window.BoloTicket && window.BoloTicket.say)", timeout=15000)
             await pg.evaluate(OVERLAY_JS, label)
             cdp = await ctx.new_cdp_session(pg)
 
@@ -468,9 +477,8 @@ async def record_ui(scene, steps, base, label):
                     urls = await pg.evaluate("window.BoloTicket.lastClips ? window.BoloTicket.lastClips() : []")
                     plays = await pg.evaluate("window.__plays")
                     total = sum(probe(clip_file(u))[0] for u in urls)
-                    reply = await pg.evaluate("(document.getElementById('reply')||{}).textContent||''")
-                    if reply.strip():
-                        await caption(esc(reply.strip()))
+                    if len(st) > 1 and st[1]:
+                        await caption(esc(st[1]))
                     new = plays[seen_plays:]
                     seen_plays = len(plays)
                     if new:
@@ -499,11 +507,8 @@ def build_ui_scene(scene, frames, origin, t_end, events):
     rows = []
     for i, (ts, path) in enumerate(frames):
         nxt = frames[i + 1][0] if i + 1 < len(frames) else t_end
-        rows.append(f"file '{Path(path).as_posix()}'
-duration {max(nxt - max(ts, origin), 0.001):.4f}
-")
-    rows.append(f"file '{Path(frames[-1][1]).as_posix()}'
-")
+        rows.append(f"file '{Path(path).as_posix()}'" + NL + f"duration {max(nxt - max(ts, origin), 0.001):.4f}" + NL)
+    rows.append(f"file '{Path(frames[-1][1]).as_posix()}'" + NL)
     lst.write_text("".join(rows), encoding="utf-8")
     inputs = ["-f", "concat", "-safe", "0", "-i", lst]
     chains, labels = [], []
@@ -623,6 +628,9 @@ def main():
         for scene in ("bn", "hi"):
             if scene in wanted:
                 print("recording", scene)
+                for st in UI_SCENES[scene]:
+                    if st[0] == "narr":
+                        narrate(st[1])  # synthesise first (cached), so the recorder never blocks on the network
                 fr, org, te, ev = asyncio.run(record_ui(scene, UI_SCENES[scene], base, label))
                 build_ui_scene(scene, fr, org, te, ev)
         if live and "live" in wanted:

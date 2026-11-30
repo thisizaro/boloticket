@@ -397,7 +397,7 @@ y = new_page("3. What it depends on", 1.5)
 rows = [
     ["Chrome speech recognition", "Hears the passenger. Audio goes to Google. Needs internet. No key and free, but no service guarantee.", "Prototype and real machine"],
     ["edge-tts (Microsoft neural voices)", "Used once to make the reply clips. Access is unofficial, so we treat it as replaceable. Not used while the app runs.", "Making clips only"],
-    ["Hosting: Vercel or any host; Python standard-library server", "Serves the files. No database and no keys. Also runs locally with docker compose up.", "Prototype"],
+    ["Hosting: GitHub Pages (free) or any static host; Python standard-library server", "Serves the files. No database and no keys. Also runs locally with docker compose up.", "Prototype"],
     ["CRIS", "Official fares and ticket issue on a real machine. The prototype uses sample fares instead.", "Real machine only"],
     ["A UPI provider", "Takes the payment on a real machine. The prototype simulates it.", "Real machine only"],
 ]
