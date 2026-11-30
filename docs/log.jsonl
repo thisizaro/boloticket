@@ -1,0 +1,7 @@
+{"time": "2026-11-30T22:24:04+05:30", "type": "decision", "what": "Extend the Round 1 idea under Public infrastructure and civic services", "why": "Brief allows it; Round 1 is not scored"}
+{"time": "2026-11-30T22:24:05+05:30", "type": "decision", "what": "Rule-based parser and browser speech recognition, no keys", "why": "App must start without keys; instant and testable"}
+{"time": "2026-11-30T22:24:05+05:30", "type": "decision", "what": "Python tools in a folder venv, app in Docker, nothing installed on the machine", "why": "User asked for isolation"}
+{"time": "2026-11-30T22:24:05+05:30", "type": "action", "what": "Read hackathon dashboard in user Chrome (read only) and cloned the empty repo", "why": ""}
+{"time": "2026-11-30T22:24:05+05:30", "type": "incident", "what": "Only 1.0 GB of 15.7 GB RAM free: Chrome 3.2, WSL and Docker about 2.6 GB", "why": "Nothing killed; told user which apps to close"}
+{"time": "2026-11-30T22:26:14+05:30", "type": "incident", "what": "Build stopped by user at 22:25; nothing else was running", "why": ""}
+{"time": "2026-11-30T22:26:14+05:30", "type": "decision", "what": "Rewrote the first commit message and force pushed once", "why": "User rule on commit messages; user allowed one force push"}
