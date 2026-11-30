@@ -27,7 +27,7 @@ c.setAuthor("AllThingsGo")
 c.setCreator("AllThingsGo")
 c.setSubject("BoloTicket: buy a local-train ticket by speaking. India Runs on Voice, Scaler x Wispr Flow")
 
-TOTAL = 13
+TOTAL = 14
 page_no = 0
 problems = []
 
@@ -127,7 +127,10 @@ def new_page(title, minutes=None, dark=False):
         c.rect(0, H - 92, W, 92, stroke=0, fill=1)
         c.setFillColorRGB(*YEL)
         c.rect(0, H - 98, W, 6, stroke=0, fill=1)
-        c.setFont("Bold", 34)
+        ts = 34
+        while sw(title, "Bold", ts) > W - 2 * MX and ts > 20:
+            ts -= 1
+        c.setFont("Bold", ts)
         c.setFillColorRGB(*WHITE)
         c.drawString(MX, H - 62, title)
     # footer
@@ -217,17 +220,18 @@ def U(t):
 # ---------------------------------------------------------------- 1 Title
 new_page("", dark=True)
 c.setFillColorRGB(*YEL)
-c.rect(MX, 330, 90, 8, stroke=0, fill=1)
+c.rect(MX, 352, 90, 8, stroke=0, fill=1)
 c.setFont("Bold", 80)
 c.setFillColorRGB(*WHITE)
-c.drawString(MX, 380, "BoloTicket")
+c.drawString(MX, 402, "BoloTicket")
 c.setFont("Body", 28)
 c.setFillColorRGB(*WARM)
-c.drawString(MX, 285, "Buy a local-train ticket by speaking to the machine.")
+c.drawString(MX, 312, "Buy a local-train ticket by speaking to the machine.")
 c.setFont("Body", 18)
-y = 232
+y = 262
 y = text_block(
-    ["India Runs on Voice (Scaler x Wispr Flow). Theme: public infrastructure and civic services.",
+    ["This is the Round 2 selection prototype, one flow working end to end. It is not the final product.",
+     "India Runs on Voice (Scaler x Wispr Flow). Theme: public infrastructure and civic services.",
      "Team AllThingsGo: Aranya Dutta and Kingsuk.",
      "First setting: Kolkata suburban stations, Sealdah and Howrah."],
     MX, y, CW, size=18, color=WARM, gap=6, bullet=False)
@@ -238,7 +242,7 @@ c.drawString(MX, y, "In this deck")
 y -= 24
 y = text_block(
     ["1. Problem and solution.  2. Who it is for and how many.  3. What it depends on, and what we do if that changes.  4. Launch plan.",
-     "This is a working prototype. Payment, tickets and platforms are simulated and fares are indicative (page 8)."],
+     "Payment, tickets and platforms are simulated and fares are indicative (page 8). Planned finale work is on page 13."],
     MX, y, CW, size=14, color=WARM, gap=5, bullet=False)
 check(y, "title")
 
@@ -355,7 +359,7 @@ for i, (a, b) in enumerate(names):
         p.moveTo(ax, top - 36); p.lineTo(ax + 16, top - 43); p.lineTo(ax, top - 50); p.close()
         c.drawPath(p, fill=1, stroke=0)
 # second row: outputs
-top2 = top - 86 - 20
+top2 = top - 86 - 12
 for i, (a, b) in enumerate([("voice.js", "plays pre-generated reply clips"), ("app.js", "draws the kiosk screen")]):
     x = MX + 3 * (bw + 22) - (bw + 22) * 0 + i * (bw + 22)
     box(x, top2, bw, 70, WHITE, stroke=BLUE)
@@ -365,31 +369,32 @@ c.setFont("Body", 13)
 c.setFillColorRGB(*BLUE)
 c.drawString(MX, top2 - 30, "dialog.js sends replies to voice.js and the screen,")
 c.drawString(MX, top2 - 48, "and both reach the passenger.")
-yy = top2 - 70 - 22
+yy = top2 - 70 - 14
 items = [
     ("States:", "idle, listening, asking, confirming, paying, printed. A cancel returns to idle."),
     ("Rules, not a language model, for understanding:", "works with no key, instant, easy to test."),
     ("Replies are clips shipped in the repo:", "many PCs have no Bengali voice."),
     ("Runs with docker compose up, no keys, no .env.", "A small Python standard-library server only serves files, so the same public folder also deploys as a static site."),
-    ("If the microphone or speech engine is missing,", "the screen shows a clear message."),
+    ("If the microphone or speech engine is missing,", "the screen shows a clear message. Screen text is fully in Bengali, Hindi or English."),
+    ("Limits:", "it knows 78 stations, uses fixed rules, will not understand every sentence, and listens in one microphone language chosen at a time."),
 ]
-yy = text_block(items, MX, yy, CW, size=16, gap=7)
+yy = text_block(items, MX, yy, CW, size=14, gap=4)
 check(yy, "prototype")
 
 # ---------------------------------------------------------------- 8 Real vs simulated
 y = new_page("What is real and what is simulated", 1)
 rows = [
-    ["Listening to the passenger", "Real. Chrome's built-in speech recognition (needs Chrome and internet)."],
-    ["Understanding the sentence", "Real. Rules find destination, number of tickets, single or return."],
+    ["Listening to the passenger", "Real. Chrome's built-in speech recognition, one chosen language at a time (needs Chrome and internet)."],
+    ["Understanding the sentence", "Real. Fixed rules find destination (78 stations), number of tickets, single or return. Not every sentence is understood."],
     ["Spoken replies", "Real. Pre-generated voice clips, played by the browser."],
     ["Fares", "Simulated. Indicative sample fares, not official."],
     ["Platform answers", "Simulated. Sample data, not live train data."],
     ["Payment", "Simulated. No money moves."],
     ["Ticket", "Simulated. Printed page marked SAMPLE; not valid for travel."],
 ]
-yy = table(MX, y, [300, CW - 300], ["Part", "Status today"], rows, size=16, head_size=16, pad=8)
-yy = text_block(["Out of scope for the prototype: real payment, real tickets, live train data, cash, season passes and ATVM hardware. No Railways logos are used."],
-                MX, yy - 18, CW, size=15, gap=2, bullet=False)
+yy = table(MX, y, [300, CW - 300], ["Part", "Status today"], rows, size=14, head_size=15, pad=6)
+yy = text_block(["Out of scope for the prototype: real payment, real tickets, live train data, cash, season passes and ATVM hardware. No Railways logos are used. Limits: 78 stations, fixed rules, not every sentence understood, one microphone language chosen at a time."],
+                MX, yy - 28, CW, size=14, gap=2, bullet=False)
 check(yy, "real vs sim")
 
 # ---------------------------------------------------------------- 9 Dependencies
@@ -400,8 +405,9 @@ rows = [
     ["Hosting: GitHub Pages (free) or any static host; Python standard-library server", "Serves the files. No database and no keys. Also runs locally with docker compose up.", "Prototype"],
     ["CRIS", "Official fares and ticket issue on a real machine. The prototype uses sample fares instead.", "Real machine only"],
     ["A UPI provider", "Takes the payment on a real machine. The prototype simulates it.", "Real machine only"],
+    ["Google Cloud (planned, not built)", "Speech-to-Text, Vertex AI, Text-to-Speech and Cloud Run. We plan to use its free credits. Cost and risk: billed use once credits end; audio and requests go to Google; keys must stay on the server.", "Finale only"],
 ]
-yy = table(MX, y, [250, CW - 250 - 190, 190], ["Dependency", "What it does and its terms", "Needed for"], rows, size=15, head_size=15, pad=9)
+yy = table(MX, y, [250, CW - 250 - 190, 190], ["Dependency", "What it does and its terms", "Needed for"], rows, size=13.5, head_size=14, pad=6)
 check(yy, "dependencies")
 
 # ---------------------------------------------------------------- 10 If it changes
@@ -412,8 +418,9 @@ rows = [
     ["Host", "Move the public folder to any static host, or run the Python server anywhere.", "The app is the same files wherever it is served."],
     ["CRIS", "We cannot issue real tickets without it. This cannot be swapped by us.", "Prototype keeps working on sample fares."],
     ["UPI provider", "Choose another provider. Payment is one step in the flow.", "Prototype keeps its simulated payment."],
+    ["Google Cloud (planned)", "If it gets costly, speech.js and nlu.js stay as the fallback. Bhashini or Sarvam are the alternatives.", "The prototype as it is today."],
 ]
-yy = table(MX, y, [210, 380, CW - 590], ["If this changes", "What we do", "What keeps working"], rows, size=15, head_size=16, pad=9)
+yy = table(MX, y, [210, 380, CW - 590], ["If this changes", "What we do", "What keeps working"], rows, size=13.5, head_size=14, pad=5)
 yy = text_block(["Only CRIS and the payment provider need permission from others. That is why the launch plan starts with CRIS."],
                 MX, yy - 34, CW, size=15, gap=2, bullet=False)
 check(yy, "swap")
@@ -453,12 +460,27 @@ y = new_page("What is next, and what we do not claim", 1)
 colw = (CW - 30) / 2
 card(MX, y + 8, colw, 330, "Next steps",
      "1. Speak to CRIS about a Sealdah pilot.  2. Try Bhashini or Sarvam for speech in place of Chrome's engine.  3. Replace sample fares with official fares and the simulated payment with a real UPI step.  4. Test with real passengers speaking Bengali, Hindi and English.  5. Measure time per ticket and share finishing alone.",
-     size=19, head_size=24)
+     size=17, head_size=24)
 card(MX + colw + 30, y + 8, colw, 330, "What we do not claim",
-     "Not tested on a real machine or with passengers at a station yet. Station noise may hurt recognition and we have not measured it. The population figures are our assumptions, not data. Audio goes to Google in the prototype. No agreement with Railways, CRIS or Bhashini exists. Payment, tickets and platforms are simulated and fares are indicative.",
-     size=19, head_size=24)
+     "Not tested on a real machine or with passengers at a station yet. It knows 78 stations, uses fixed rules, will not understand every sentence, and listens in one chosen microphone language at a time. Station noise may hurt recognition and we have not measured it. The population figures are our assumptions, not data. Audio goes to Google in the prototype. No agreement with Railways, CRIS or Bhashini exists. Payment, tickets and platforms are simulated and fares are indicative.",
+     size=16, head_size=24)
 
-# ---------------------------------------------------------------- 13 Sources
+# ---------------------------------------------------------------- 13 Finale plan
+y = new_page("What we will build for the finale (planned, not built)", 1)
+rows = [
+    ["Hearing", "Chrome speech recognition, one chosen language", "Google Cloud Speech-to-Text with language detection"],
+    ["Understanding", "Rules in nlu.js, 78 stations", "Vertex AI model that returns the same slots, checked against the station list"],
+    ["Speaking", "Clips shipped in the repo", "Google Cloud Text-to-Speech, whole sentences"],
+    ["Backend", "Static file server", "API on Cloud Run, keys kept on the server"],
+    ["Fares and tickets", "Indicative sample", "CRIS integration, which needs their permission"],
+]
+yy = table(MX, y, [200, 340, CW - 540], ["Part", "Today", "Planned (nothing here exists yet)"], rows, size=14, head_size=15, pad=6)
+yy = text_block(["The rules still decide when to confirm and pay, so a wrong guess is read back to the passenger before any money moves. The model only fills slots.",
+                 "The team plans to use Google Cloud and its free credits."],
+                MX, yy - 30, CW, size=16, gap=8)
+check(yy, "finale")
+
+# ---------------------------------------------------------------- 14 Sources
 y = new_page("Sources", 0)
 srcs = [
     "Thinvent, railways ATVM project (machines show Hindi, English and the regional language): thinvent.in/a/railways-atvm-project",
