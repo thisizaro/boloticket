@@ -15,3 +15,7 @@
 {"time": "2026-11-30T22:36:21+05:30", "type": "decision", "what": "Live link on GitHub Pages from a gh-pages branch made from public/", "why": "No new access, HTTPS for the microphone, no cold start"}
 {"time": "2026-11-30T22:37:57+05:30", "type": "action", "what": "Live link up at thisizaro.github.io/boloticket; parser 78/78 and dialog 16/16 rerun; all fares checked, none clipped", "why": ""}
 {"time": "2026-11-30T22:37:57+05:30", "type": "decision", "what": "Fares stay labelled indicative", "why": "Search found no official fare table; some listed fares may differ from real ones"}
+{"time": "2026-11-30T22:47:07+05:30", "type": "decision", "what": "Move the live link from GitHub Pages to Vercel", "why": "User does not want a github.io address; user will connect GitHub to Vercel"}
+{"time": "2026-11-30T22:47:07+05:30", "type": "incident", "what": "User tested by voice: unknown stations gave poor answers, Bengali and Hindi replies sounded unnatural", "why": "Rewriting replies and expanding stations"}
+{"time": "2026-11-30T22:47:08+05:30", "type": "decision", "what": "State in app, README, PRD, deck and video that this is a prototype; production plan on Google Cloud", "why": "Avoid judges reading the prototype as the final product"}
+{"time": "2026-11-30T22:47:08+05:30", "type": "decision", "what": "Demo uses two synthetic voices, one for the machine and one for a simulated passenger, labelled as simulated", "why": "User asked for no live recording"}

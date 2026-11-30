@@ -42,7 +42,7 @@ OUT = ROOT / "BoloTicket-demo.mp4"
 
 W, H, FPS = 1280, 720, 30
 VOICE = "en-IN-PrabhatNeural"
-UI_VIEW = {"width": W, "height": H}
+UI_VIEW = {"width": 1500, "height": 844}  # captured at 0.853 scale into 1280x720, so the whole kiosk fits above the caption band
 
 LABEL_SCRIPTED = "Scripted input for the demo"
 LABEL_SCRIPTED_WITH_LIVE = "Scripted input for the demo; mic recognition shown live in the live clip"
@@ -98,7 +98,7 @@ def narrate(text):
     d.mkdir(parents=True, exist_ok=True)
     p = d / (hashlib.md5((VOICE + tts_text(text)).encode()).hexdigest()[:12] + ".mp3")
     if not p.exists():
-        asyncio.run(edge_tts.Communicate(tts_text(text), VOICE, rate="+8%").save(str(p)))
+        asyncio.run(edge_tts.Communicate(tts_text(text), VOICE, rate="+12%").save(str(p)))
     return p, probe(p)[0]
 
 
@@ -187,7 +187,7 @@ CARD_SCENES = {
          '<div class="chip pop" style="--d:.85s"><div class="n">4</div><div class="t">Single or return</div></div>'
          '</div>',
          "But it means reading and tapping through screen after screen, <span class='y'>even in Bengali or Hindi</span>.",
-         "But it means reading and tapping through screen after screen, even in Bengali or Hindi."),
+         "But it means tapping through screen after screen, even in Bengali or Hindi."),
         ("h3",
          '<div class="row" style="align-items:stretch">'
          '<div class="big-card pop" style="--d:.1s"><b>Stand in the counter queue</b><span>for every single journey</span></div>'
@@ -196,8 +196,7 @@ CARD_SCENES = {
          '</div>'
          '<div class="sub fade muted" style="--d:1.0s;margin-top:34px;font-size:36px">Railways runs a facilitator scheme for exactly this.</div>',
          "So many people queue, or pay a facilitator. <span class='y'>Railways runs a facilitator scheme for exactly this.</span>",
-         "So many people stand in the counter queue, or pay a facilitator to work the machine for them. "
-         "Railways runs a facilitator scheme for exactly this."),
+         "So people still queue, or pay a facilitator. Railways runs a facilitator scheme for exactly this."),
         ("h4",
          '<div class="row" style="align-items:center;gap:44px">'
          '<div class="mic pop" style="width:200px;height:200px">' + MIC_BIG + '</div>'
@@ -210,19 +209,8 @@ CARD_SCENES = {
          '<div class="head logo pop"><span class="y">Bolo</span>Ticket</div>'
          '<div class="sub pop" style="--d:.3s;margin-top:20px">Say where you are going.</div>'
          '<div class="pill fade" style="--d:.7s;margin-top:34px;align-self:flex-start;font-size:32px">A voice ticket machine for Kolkata local trains</div>',
-         "This is BoloTicket. A voice ticket machine for Kolkata local trains. One big button.",
-         "This is BoloTicket. A voice ticket machine for Kolkata local trains. One big button."),
-        ("i2",
-         '<div class="row" style="margin-bottom:22px">'
-         '<div class="chip pop" style="--d:.05s"><div class="n">1</div><div class="t">Press the button</div></div>'
-         '<div class="chip pop" style="--d:.2s"><div class="n">2</div><div class="t">Say it in Bengali, Hindi or English</div></div>'
-         '<div class="chip pop" style="--d:.35s"><div class="n">3</div><div class="t">Hear it back with the fare</div></div></div>'
-         '<div class="row">'
-         '<div class="chip pop" style="--d:.5s"><div class="n">4</div><div class="t">Say yes</div></div>'
-         '<div class="chip pop" style="--d:.65s"><div class="n">5</div><div class="t">Pay</div></div>'
-         '<div class="chip pop" style="--d:.8s;background:var(--sig);color:var(--deep);border-color:var(--sig)"><div class="n" style="color:var(--deep)">6</div><div class="t">Take the ticket</div></div></div>',
-         "Press. Speak in Bengali, Hindi or English. Hear it back with the fare. Say yes. Pay. Take the ticket.",
-         "Press. Speak in Bengali, Hindi or English. Hear it back with the fare. Say yes. Pay. Take the ticket."),
+         "This is BoloTicket. A voice ticket machine for Kolkata local trains.",
+         "This is BoloTicket. A voice ticket machine for Kolkata local trains."),
     ],
     "features": [
         ("f1",
@@ -230,7 +218,7 @@ CARD_SCENES = {
          '<div class="head pop" style="font-size:130px;--d:.1s"><span class="y">Three</span> languages</div>'
          '<div style="margin-top:34px"><span class="chipchip pop" style="--d:.5s">বাংলা</span><span class="chipchip pop" style="--d:.65s">हिन्दी</span><span class="chipchip pop" style="--d:.8s">English</span></div>',
          "Bengali, Hindi and English, from one sentence.",
-         "Three languages. Bengali, Hindi and English, from one sentence."),
+         "Bengali, Hindi and English."),
         ("f2",
          '<div class="kicker pop">CORRECTIONS</div>'
          '<div class="head pop" style="font-size:110px;--d:.1s">Change your mind,<br><span class="y">out loud</span></div>'
@@ -242,7 +230,7 @@ CARD_SCENES = {
          '<div class="head pop" style="font-size:112px;--d:.1s">No keys.<br><span class="y">No .env.</span></div>'
          '<div style="margin-top:30px"><span class="code pop" style="--d:.6s">docker compose up</span></div>',
          "It starts with docker compose up. No keys, no setup file.",
-         "It starts with docker compose up. No keys, no setup file."),
+         "No keys, no setup file. Just docker compose up."),
         ("f4",
          '<div class="kicker pop">REPLIES IN YOUR LANGUAGE</div>'
          '<div class="head pop" style="font-size:112px;--d:.1s">It talks back<br>in <span class="y">your</span> language</div>'
@@ -254,8 +242,8 @@ CARD_SCENES = {
         ("li1",
          '<div class="kicker pop">NOW, FOR REAL</div>'
          '<div class="head pop" style="font-size:112px;--d:.1s">A real voice,<br><span class="y">the real microphone</span></div>',
-         "Now the real thing: a real voice, the real microphone, and the browser's speech recognition.",
-         "Now the real thing: a real voice, the real microphone, and the browser's speech recognition."),
+         "Now the real thing: a real voice, the real microphone, the browser's speech recognition.",
+         "Now the real thing. A real voice, the real microphone, the browser's speech recognition."),
     ],
     "limits": [
         ("l1",
@@ -266,7 +254,7 @@ CARD_SCENES = {
          '<div class="pop" style="--d:.7s"><span class="tick">&#9654;</span>Fares are indicative</div>'
          '<div class="pop" style="--d:1.0s"><span class="tick">&#9654;</span>Needs Chrome and an internet connection</div></div>',
          "Payment is simulated, fares are indicative, and speech recognition needs Chrome and an internet connection.",
-         "It is a prototype. Payment is simulated, fares are indicative, and speech recognition needs Chrome and an internet connection."),
+         "A prototype, honestly. Payment is simulated, fares are indicative, and it needs Chrome and an internet connection."),
     ],
     "close": [
         ("c1",
@@ -323,7 +311,7 @@ def build_card_scene(scene):
         d = WORK / "cards" / key
         n_intro = len(list(d.glob("[0-9][0-9][0-9].png")))
         mp3, nd = narrate(narr)
-        lead, tail = 0.25, 0.55 + (TAIL.get(scene, 0) if key == CARD_SCENES[scene][-1][0] else 0)
+        lead, tail = 0.2, 0.3 + (TAIL.get(scene, 0) if key == CARD_SCENES[scene][-1][0] else 0)
         total = lead + nd + tail
         hold = max(total - n_intro / FPS, 0.1)
         v = WORK / f"beat_{key}.mp4"
@@ -349,35 +337,37 @@ UI_SCENES = {
     "bn": [
         ("narr", "One big button."),
         ("click", "#talk"),
-        ("clips", 'The app asks in Bengali: "Where will you go?"'),
+        ("cap", 'The app greets in Bengali: "Where will you go?"'),
+        ("wait", 1.2),
         ("narr", "Say it in Bengali: Barasat, two return tickets."),
         ("say", BN_ORDER),
-        ("wait", 0.5),
+        ("wait", 0.4),
         ("clips", 'It answers in Bengali: "Barasat, two return tickets, 40 rupees in all. Is that right? Shall I print?"'),
         ("narr", "Say yes."),
         ("say", BN_YES),
-        ("wait", 0.4),
-        ("clips", "It asks for payment. Payment is simulated."),
+        ("cap", "It asks for payment. Payment is simulated."),
+        ("wait", 1.3),
         ("click", "#pay-done"),
-        ("narr", "The ticket prints, marked SAMPLE."),
-        ("wait", 0.8),
+        ("cap", "A sample ticket, marked SAMPLE. No money moves."),
+        ("wait", 1.8),
     ],
     "hi": [
         ("narr", "Now Hindi."),
         ("click", "#talk"),
-        ("clips", 'The app asks in Hindi: "Where to?"'),
+        ("wait", 0.8),
         ("say", HI_ORDER),
-        ("wait", 0.5),
-        ("clips", 'It answers in Hindi: "Barasat, two return tickets, 40 rupees. Is that right? Shall I print?"'),
+        ("wait", 0.3),
+        ("clips", 'It answers in Hindi: "Barasat, two return tickets, 40 rupees."', 3),
         ("narr", "Wrong number? Just say so."),
         ("say", HI_CORR),
-        ("wait", 0.5),
-        ("clips", 'It listens: "Barasat, three return tickets, 60 rupees. Is that right?"'),
+        ("wait", 0.3),
+        ("clips", 'It follows: "Barasat, three return tickets, 60 rupees."', 3),
         ("say", HI_YES),
-        ("wait", 0.4),
-        ("clips", "Payment is simulated."),
+        ("cap", "Payment is simulated."),
+        ("wait", 1.0),
         ("click", "#pay-done"),
-        ("wait", 2.2),
+        ("cap", "A sample ticket, marked SAMPLE."),
+        ("wait", 1.8),
     ],
 }
 
@@ -393,9 +383,9 @@ OVERLAY_JS = """
 (label)=>{
  const s=document.createElement('style');
  s.textContent=`#vo-band{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#071d40;border-top:7px solid #FFC629;
-   padding:10px 40px 14px;min-height:140px;font-family:"Segoe UI","Nirmala UI",sans-serif;pointer-events:none}
-  #vo-label{color:#FFC629;font-size:19px;font-weight:700;letter-spacing:.5px;margin-bottom:6px}
-  #vo-cap{color:#FFF8E7;font-size:34px;font-weight:700;line-height:1.2}
+   padding:10px 46px 12px;min-height:152px;font-family:"Segoe UI","Nirmala UI",sans-serif;pointer-events:none}
+  #vo-label{color:#FFC629;font-size:24px;font-weight:700;letter-spacing:.5px;margin-bottom:6px}
+  #vo-cap{color:#FFF8E7;font-size:40px;font-weight:700;line-height:1.2}
   #vo-cap em{color:#FFC629;font-style:normal}`;
  document.head.appendChild(s);
  const b=document.createElement('div');b.id='vo-band';
@@ -464,19 +454,24 @@ async def record_ui(scene, steps, base, label):
                     mp3, d = narrate(st[1])
                     await caption(esc(st[1]))
                     events.append((time.time() + 0.05, mp3, "narr"))
-                    await asyncio.sleep(d + 0.45)
+                    await asyncio.sleep(d + 0.3)
                 elif op == "click":
+                    events.append((time.time(), None, "cut"))
                     await pg.click(st[1])
+                elif op == "cap":
+                    await caption(esc(st[1]))
                 elif op == "wait":
                     await asyncio.sleep(st[1])
                 elif op == "say":
                     await caption("")
+                    events.append((time.time(), None, "cut"))
                     await pg.evaluate("t=>window.BoloTicket.say(t)", st[1])
                 elif op == "clips":
                     await asyncio.sleep(0.5)
                     urls = await pg.evaluate("window.BoloTicket.lastClips ? window.BoloTicket.lastClips() : []")
                     plays = await pg.evaluate("window.__plays")
-                    total = sum(probe(clip_file(u))[0] for u in urls)
+                    keep = urls[: st[2]] if len(st) > 2 else urls
+                    total = sum(probe(clip_file(u))[0] for u in keep)
                     if len(st) > 1 and st[1]:
                         await caption(esc(st[1]))
                     new = plays[seen_plays:]
@@ -490,7 +485,7 @@ async def record_ui(scene, steps, base, label):
                             events.append((cur, clip_file(u), "clip"))
                             cur += probe(clip_file(u))[0]
                     # wait for the reply to finish playing (the app plays clips one after another)
-                    await asyncio.sleep(max(total - 0.1, 0.0) + 0.7)
+                    await asyncio.sleep(max(total - 0.05, 0.0) + (0.7 if keep is urls else 0.0))
             await asyncio.sleep(0.4)
             t_end = time.time()
             await cdp.send("Page.stopScreencast")
@@ -513,14 +508,24 @@ def build_ui_scene(scene, frames, origin, t_end, events):
     inputs = ["-f", "concat", "-safe", "0", "-i", lst]
     chains, labels = [], []
     k = 1
+    cuts = sorted(t for t, _, kind in events if kind == "cut")
     for t, path, kind in events:
+        if kind == "cut":
+            continue
         if not Path(path).exists():
             print("  (missing audio, skipped)", path)
             continue
         ms = max(int((t - origin) * 1000), 0)
         inputs += ["-i", path]
         gain = 1.0 if kind == "narr" else 1.6
-        chains.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,volume={gain},adelay={ms}|{ms}[a{k}]")
+        trim = ""
+        if kind == "clip":
+            nxt = [c for c in cuts if c > t + 0.15]
+            if nxt:
+                length = min(nxt[0] - t, probe(path)[0])
+                if length < probe(path)[0] - 0.05:
+                    trim = f"atrim=end={length:.3f},afade=t=out:st={max(length-0.08,0):.3f}:d=0.08,"
+        chains.append(f"[{k}:a]{trim}aresample=44100,aformat=channel_layouts=stereo,volume={gain},adelay={ms}|{ms}[a{k}]")
         labels.append(f"[a{k}]")
         k += 1
     if labels:
