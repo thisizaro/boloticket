@@ -264,9 +264,9 @@ card(MX + colw + 30, y + 8, CW - colw - 30, 360, "Who has this problem",
 # ---------------------------------------------------------------- 3 Solution
 y = new_page("1. The solution: one sentence instead of many screens", 1.5)
 steps = [
-    ("1  Press", "One large button starts it. No menu to find."),
+    ("1  Press", "One large button, or your language button, starts it."),
     ("2  Speak", "Say it in Bengali, Hindi or English, in one sentence: \"Barasat, two return tickets\"."),
-    ("3  Understand", "The machine works out the destination, number of tickets, and single or return. It asks by voice only for what is missing."),
+    ("3  Understand", "The machine works out the destination, number of tickets, and single or return. It asks only if the station is missing. Not told how many? It assumes one single ticket and reads it back."),
     ("4  Confirm", "It says the request and the fare back in the speaker's language. The passenger says yes, no, or a correction such as \"no, three tickets\"."),
     ("5  Pay and take", "Payment step, then a printed ticket. In the prototype both are simulated and the ticket is marked SAMPLE."),
 ]

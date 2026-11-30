@@ -24,3 +24,4 @@
 {"time": "2026-11-30T22:52:29+05:30", "type": "action", "what": "Deck rewritten for prototype status, 78 stations and finale plan, 14 pages", "why": ""}
 {"time": "2026-11-30T23:01:03+05:30", "type": "incident", "what": "User report: poor Hindi and Bengali understanding. Measured 59 of 114 everyday sentences", "why": "Fixed: clerk-like defaults, longer listening, language button starts the talk, more ways to say yes and return"}
 {"time": "2026-11-30T23:01:03+05:30", "type": "decision", "what": "Assume one single ticket when not told, always read back", "why": "Fewer questions means fewer recognition errors; user can correct by voice"}
+{"time": "2026-11-30T23:01:55+05:30", "type": "action", "what": "Live on boloticket.vercel.app and checked in Chrome; gh-pages branch deleted; app frozen at 23:02", "why": ""}

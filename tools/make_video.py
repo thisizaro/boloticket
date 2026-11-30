@@ -103,7 +103,7 @@ def speak_file(text, voice, rate="+10%"):
 
 
 def narrate(text):
-    return speak_file(text, NARRATOR, "+8%")
+    return speak_file(text, NARRATOR, "+20%")
 
 
 ENC_V = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS)]
@@ -246,9 +246,8 @@ CARD_SCENES = {
          '<div class="chip pop" style="--d:.7s"><div class="n">4</div><div class="t">It answers aloud</div><div class="d">Pre-made clips in your language</div></div>'
          '</div>'
          '<div class="sub fade" style="--d:1.1s;margin-top:30px;font-size:34px"><span class="y">No keys.</span> No build step. One command: docker compose up.</div>',
-         "The browser hears you. Plain rules find language, destination, count and trip type. It looks up the fare across 78 stations and answers aloud in your language.",
-         "How it works. The browser hears you. Plain rules find the language, destination, number of tickets, and single or return. "
-         "It looks up the fare across 78 stations, and answers aloud in your language.", None),
+         "The browser hears you. Plain rules find language, destination, count and trip type. The fare is looked up, and it answers aloud.",
+         "How it works. The browser hears you. Plain rules find the language, destination, count, and single or return. The fare is looked up, and it answers aloud.", None),
     ],
     "proto": [
         ("p1",
@@ -260,9 +259,8 @@ CARD_SCENES = {
          '<div class="col simu pop" style="--d:.45s"><h3>SIMULATED</h3><ul>'
          '<li>Payment, and the ticket (marked SAMPLE)</li><li>Fares are indicative, platforms are sample data</li>'
          '<li>The passenger voice in this video</li><li>Recognition needs Chrome and internet</li></ul></div></div>',
-         "A working prototype for the selection round. Real: the conversation, in three languages, with corrections. Simulated: payment, the ticket, and the passenger voice in this video.",
-         "This is a working prototype for the selection round. Real: the conversation, in three languages, with corrections. "
-         "Simulated: payment, the ticket, and the passenger voice in this video.", LABEL),
+         "A working prototype for the selection round. Real: the conversation. Simulated: payment, the ticket, and the passenger voice in this video.",
+         "This is a working prototype for the selection round. Real: the conversation. Simulated: payment, the ticket, and the passenger voice in this video.", LABEL),
     ],
     "plan": [
         ("pl1",
@@ -273,8 +271,7 @@ CARD_SCENES = {
          '<div class="gc pop" style="--d:.6s"><div class="t">Cloud Run</div><div class="d">Host the kiosk</div></div></div>'
          '<div class="need fade" style="--d:1.0s">The integration we need: real fares from CRIS</div>',
          "<span class='y'>The plan:</span> Speech-to-Text and Vertex AI to understand, Cloud Text-to-Speech to reply, Cloud Run to host. We need real fares from CRIS.",
-         "At the finale, the plan is to build on Google Cloud. Speech-to-Text and Vertex AI to understand, Cloud Text-to-Speech to reply, "
-         "and Cloud Run to host it. The integration we need is real fares from CRIS.", "PLAN: not built yet"),
+         "The plan for the finale, on Google Cloud. Speech-to-Text and Vertex AI to understand, Text-to-Speech to reply, Cloud Run to host. We need real fares from CRIS.", "PLAN: not built yet"),
     ],
     "close": [
         ("c1",
@@ -361,14 +358,14 @@ DIALOGUES = {
         ("narr", "Bengali, start to finish."),
         ("click", "[data-lang=bn]"),
         ("click", "#talk"),
-        ("mach", 3),
+        ("mach", 2.2),
         ("pass", "bn", BN_ORDER, "Barasat, two return tickets."),
         ("mach", 12),
         ("pass", "bn", BN_YES, "Yes."),
-        ("mach", 2.4),
+        ("mach", 1.8),
         ("click", "#pay-done"),
-        ("mach", 3),
-        ("wait", 1.0),
+        ("mach", 2.2),
+        ("wait", 0.6),
     ],
     "hi": [
         ("narr", "Hindi, with a change of mind."),
@@ -376,14 +373,14 @@ DIALOGUES = {
         ("click", "#talk"),
         ("mach", 1.0),
         ("pass", "hi", HI_ORDER, "Barasat, two return tickets."),
-        ("mach", 6.4),
+        ("mach", 4.6),
         ("pass", "hi", HI_CORR, "No, three tickets."),
-        ("mach", 7.0),
+        ("mach", 6.4),
         ("pass", "hi", HI_YES, "Yes."),
-        ("mach", 1.8),
+        ("mach", 1.4),
         ("click", "#pay-done"),
-        ("mach", 3),
-        ("wait", 1.0),
+        ("mach", 2.2),
+        ("wait", 0.6),
     ],
     "en": [
         ("narr", "And a question, in English."),
@@ -391,8 +388,8 @@ DIALOGUES = {
         ("click", "#talk"),
         ("mach", 1.0),
         ("pass", "en", EN_Q, "Which platform for Barasat?"),
-        ("mach", 7),
-        ("wait", 0.8),
+        ("mach", 6),
+        ("wait", 0.5),
     ],
 }
 
