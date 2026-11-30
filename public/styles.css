@@ -43,6 +43,7 @@ dt { color: var(--muted); font-size: 16px; }
 .board > dl .set dd { color: var(--signal); }
 .board > dl .set.new dd { animation: flip .4s; }
 @keyframes flip { from { transform: rotateX(90deg); } to { transform: none; } }
+body[data-state="printed"] .board > dl { display: none; }
 #reply { font-size: 23px; line-height: 1.35; padding: 16px 0 8px; min-height: 3.2em; }
 #pay { display: flex; gap: 22px; align-items: center; background: var(--paper); color: var(--deep); border-radius: 14px; padding: 18px; }
 #pay canvas { width: 150px; height: 150px; flex: none; }

@@ -411,26 +411,39 @@ def clip_file(url):
 
 
 async def record_ui(scene, steps, base, label):
+    """Drive the page in real time and capture it with the DevTools screencast (no video codec needed).
+    Returns (frames, origin, t_end, events); frames = [(epoch_seconds, jpeg_path)], times in epoch seconds."""
     from playwright.async_api import async_playwright
+    import base64
     vdir = WORK / "rec" / scene
     vdir.mkdir(parents=True, exist_ok=True)
-    for f in vdir.glob("*.webm"):
+    for f in vdir.glob("*.jpg"):
         f.unlink()
-    events = []  # (video_seconds, audio_path, kind)
+    frames, events = [], []
     async with async_playwright() as p:
         b = await p.chromium.launch(channel="chrome", headless=True,
                                     args=["--autoplay-policy=no-user-gesture-required"])
         try:
-            ctx = await b.new_context(viewport=UI_VIEW, device_scale_factor=1,
-                                      record_video_dir=str(vdir), record_video_size={"width": W, "height": H})
+            ctx = await b.new_context(viewport=UI_VIEW, device_scale_factor=1)
             await ctx.add_init_script(HOOK_JS)
-            t0 = time.time()
             pg = await ctx.new_page()
             await pg.goto(base, wait_until="load")
             await pg.wait_for_function("window.BoloTicket && window.BoloTicket.say", timeout=15000)
             await pg.evaluate(OVERLAY_JS, label)
+            cdp = await ctx.new_cdp_session(pg)
+
+            def on_frame(ev):
+                ts = ev["metadata"].get("timestamp") or time.time()
+                path = vdir / f"{len(frames):05d}.jpg"
+                path.write_bytes(base64.b64decode(ev["data"]))
+                frames.append((ts, path))
+                asyncio.ensure_future(cdp.send("Page.screencastFrameAck", {"sessionId": ev["sessionId"]}))
+
+            cdp.on("Page.screencastFrame", on_frame)
+            await cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 92,
+                                                    "maxWidth": W, "maxHeight": H, "everyNthFrame": 1})
             await asyncio.sleep(0.8)
-            t_ready = time.time() - t0
+            origin = frames[0][0] if frames else time.time()
 
             async def caption(html):
                 await pg.evaluate("h=>{document.getElementById('vo-cap').innerHTML=h}", html)
@@ -441,7 +454,7 @@ async def record_ui(scene, steps, base, label):
                 if op == "narr":
                     mp3, d = narrate(st[1])
                     await caption(esc(st[1]))
-                    events.append((time.time() - t0 + 0.05, mp3, "narr"))
+                    events.append((time.time() + 0.05, mp3, "narr"))
                     await asyncio.sleep(d + 0.45)
                 elif op == "click":
                     await pg.click(st[1])
@@ -454,9 +467,7 @@ async def record_ui(scene, steps, base, label):
                     await asyncio.sleep(0.5)
                     urls = await pg.evaluate("window.BoloTicket.lastClips ? window.BoloTicket.lastClips() : []")
                     plays = await pg.evaluate("window.__plays")
-                    total = 0.0
-                    for u in urls:
-                        total += probe(clip_file(u))[0]
+                    total = sum(probe(clip_file(u))[0] for u in urls)
                     reply = await pg.evaluate("(document.getElementById('reply')||{}).textContent||''")
                     if reply.strip():
                         await caption(esc(reply.strip()))
@@ -464,34 +475,44 @@ async def record_ui(scene, steps, base, label):
                     seen_plays = len(plays)
                     if new:
                         for pl in new:
-                            events.append((pl["t"] / 1000 - t0, clip_file(pl["src"]), "clip"))
+                            events.append((pl["t"] / 1000, clip_file(pl["src"]), "clip"))
                     else:
-                        cur = time.time() - t0 - 0.5
+                        cur = time.time() - 0.5
                         for u in urls:
                             events.append((cur, clip_file(u), "clip"))
                             cur += probe(clip_file(u))[0]
-                    # wait for the reply to finish playing (app plays clips one after another)
+                    # wait for the reply to finish playing (the app plays clips one after another)
                     await asyncio.sleep(max(total - 0.1, 0.0) + 0.7)
             await asyncio.sleep(0.4)
-            t_end = time.time() - t0
+            t_end = time.time()
+            await cdp.send("Page.stopScreencast")
             await ctx.close()
         finally:
             await b.close()
-    webm = next(vdir.glob("*.webm"))
-    return webm, t_ready, t_end, events
+    return frames, origin, t_end, events
 
 
-def build_ui_scene(scene, webm, t_ready, t_end, events):
-    dur = t_end - t_ready
+def build_ui_scene(scene, frames, origin, t_end, events):
+    dur = t_end - origin
     out = WORK / f"ui_{scene}.mp4"
-    inputs = ["-ss", f"{t_ready:.3f}", "-i", webm]
+    lst = WORK / f"frames_{scene}.txt"
+    rows = []
+    for i, (ts, path) in enumerate(frames):
+        nxt = frames[i + 1][0] if i + 1 < len(frames) else t_end
+        rows.append(f"file '{Path(path).as_posix()}'
+duration {max(nxt - max(ts, origin), 0.001):.4f}
+")
+    rows.append(f"file '{Path(frames[-1][1]).as_posix()}'
+")
+    lst.write_text("".join(rows), encoding="utf-8")
+    inputs = ["-f", "concat", "-safe", "0", "-i", lst]
     chains, labels = [], []
     k = 1
     for t, path, kind in events:
         if not Path(path).exists():
             print("  (missing audio, skipped)", path)
             continue
-        ms = max(int((t - t_ready) * 1000), 0)
+        ms = max(int((t - origin) * 1000), 0)
         inputs += ["-i", path]
         gain = 1.0 if kind == "narr" else 1.6
         chains.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=stereo,volume={gain},adelay={ms}|{ms}[a{k}]")
@@ -501,8 +522,8 @@ def build_ui_scene(scene, webm, t_ready, t_end, events):
         fc = ";".join(chains) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,apad[a]"
     else:
         fc = "anullsrc=r=44100:cl=stereo[a]"
-    ff(*inputs, "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-vf", f"fps={FPS},format=yuv420p",
-       "-t", f"{dur:.3f}", *ENC_V, *ENC_A, out)
+    ff(*inputs, "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
+       "-vf", f"scale={W}:{H},fps={FPS},format=yuv420p", "-t", f"{dur:.3f}", *ENC_V, *ENC_A, out)
     return out
 
 
@@ -602,8 +623,8 @@ def main():
         for scene in ("bn", "hi"):
             if scene in wanted:
                 print("recording", scene)
-                webm, tr, te, ev = asyncio.run(record_ui(scene, UI_SCENES[scene], base, label))
-                build_ui_scene(scene, webm, tr, te, ev)
+                fr, org, te, ev = asyncio.run(record_ui(scene, UI_SCENES[scene], base, label))
+                build_ui_scene(scene, fr, org, te, ev)
         if live and "live" in wanted:
             build_live(live)
     finally:

@@ -98,6 +98,21 @@ test('a short answer keeps the language', () => {
   assert.equal(d.lang, 'en');
 });
 
+test('bare "do" counts as two only when the machine asked how many', () => {
+  const d = start();
+  d.lang = 'hi';
+  d.hear('Barasat jana hai');
+  d.hear('do');
+  assert.equal(d.slots.count, 2);
+});
+
+test('more than six tickets is never accepted', () => {
+  const d = start();
+  d.hear('Barasat 10 return tickets');
+  assert.equal(d.slots.count, null);
+  assert.equal(d.state, 'listening');
+});
+
 test('three misses end the session', () => {
   const d = start();
   d.hear('');

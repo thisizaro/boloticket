@@ -36,7 +36,7 @@ export class Dialog {
 
   /** Reads the engine's alternatives in order and keeps the first that makes sense here. */
   understand(texts) {
-    const ctx = { lang: this.lang, state: this.state, asked: this.asked };
+    const ctx = { lang: this.lang, state: this.asked === 'count' ? 'ask_count' : this.state };
     const parsed = texts.map((text) => parse(text, ctx));
     const score = (p) => {
       if (p.intent === 'unknown') return 0;
@@ -99,8 +99,12 @@ export class Dialog {
       }
       this.slots.destId = slots.destId;
     }
-    if (slots.count >= 1 && slots.count <= MAX_TICKETS) this.slots.count = slots.count;
     if (slots.journey) this.slots.journey = slots.journey;
+    if (slots.count != null && (slots.count < 1 || slots.count > MAX_TICKETS)) {
+      this.slots.count = null;
+      return this.next(['not_valid', 'ask_count'], 'count');
+    }
+    if (slots.count) this.slots.count = slots.count;
     this.misses = 0;
     return this.advance();
   }
@@ -140,7 +144,7 @@ export class Dialog {
   paid() {
     if (this.state !== 'paying' || !this.fare) return null;
     this.state = 'printed';
-    return this.out(['thanks', 'not_valid'], false);
+    return this.out(['thanks'], false);
   }
 
   miss() {
