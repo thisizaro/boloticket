@@ -6,3 +6,6 @@
 {"time": "2026-11-30T22:26:14+05:30", "type": "incident", "what": "Build stopped by user at 22:25; nothing else was running", "why": ""}
 {"time": "2026-11-30T22:26:14+05:30", "type": "decision", "what": "Rewrote the first commit message and force pushed once", "why": "User rule on commit messages; user allowed one force push"}
 {"time": "2026-11-30T22:28:46+05:30", "type": "action", "what": "Resumed build; app shell, dialog, speech and Docker files written", "why": ""}
+{"time": "2026-11-30T22:29:23+05:30", "type": "incident", "what": "Browser extension not reachable at 22:29, live link step paused", "why": "Chrome appears closed"}
+{"time": "2026-11-30T22:33:07+05:30", "type": "incident", "what": "Reply language flipped when the passenger answered haan in an English conversation", "why": "Fixed: yes, no and cancel keep the current language; test added"}
+{"time": "2026-11-30T22:33:07+05:30", "type": "decision", "what": "Deck review: removed unopened newspaper figures and a claim about on-screen slot buttons", "why": "Deck must describe the same product and cite only sources that were opened"}

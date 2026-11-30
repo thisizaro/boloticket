@@ -90,6 +90,14 @@ test('later alternatives can win', () => {
   assert.equal(d.slots.destId, 'barasat');
 });
 
+test('a short answer keeps the language', () => {
+  const d = start();
+  d.hear('Barasat two return tickets');
+  d.hear('haan');
+  assert.equal(d.state, 'paying');
+  assert.equal(d.lang, 'en');
+});
+
 test('three misses end the session', () => {
   const d = start();
   d.hear('');

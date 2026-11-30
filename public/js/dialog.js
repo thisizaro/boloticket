@@ -54,7 +54,8 @@ export class Dialog {
     }
     const heard = this.understand(texts);
     this.heardText = heard.text || texts[0];
-    this.lang = heard.lang || this.lang;
+    // Short answers such as "haan" or "no" keep the language the passenger started in.
+    if (!['yes', 'no', 'cancel', 'unknown'].includes(heard.intent)) this.lang = heard.lang || this.lang;
 
     switch (heard.intent) {
       case 'cancel':
