@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BoloTicket: say where you are going</title>
+  <meta name="description" content="Buy a local train ticket by speaking. A voice-first kiosk prototype for Kolkata suburban stations.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="idle">
+  <header>
+    <div class="brand"><b>Bolo</b>Ticket</div>
+    <label class="origin">This machine is at
+      <select id="origin"></select>
+    </label>
+    <div class="langs" role="group" aria-label="Language the microphone listens in">
+      <button data-lang="bn" type="button">বাংলা</button>
+      <button data-lang="hi" type="button">हिन्दी</button>
+      <button data-lang="en" type="button">English</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="speak">
+      <h1 id="prompt">কোথায় যাবেন?</h1>
+      <p id="prompt-sub">Press the button and say where you want to go</p>
+
+      <button id="talk" type="button" aria-label="Press and speak">
+        <span class="ring"></span><span class="ring two"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+        <span id="talk-label">বলুন</span>
+      </button>
+
+      <p class="heard-label">You said</p>
+      <p id="heard" aria-live="polite">&nbsp;</p>
+      <div id="notice" role="alert" hidden></div>
+    </section>
+
+    <section class="board" aria-live="polite">
+      <p class="board-title">Your ticket</p>
+      <dl>
+        <div data-slot="dest"><dt>To</dt><dd id="s-dest">·····</dd></div>
+        <div data-slot="count"><dt>Tickets</dt><dd id="s-count">··</dd></div>
+        <div data-slot="journey"><dt>Journey</dt><dd id="s-journey">·····</dd></div>
+        <div data-slot="fare"><dt>Fare (indicative)</dt><dd id="s-fare">₹ ··</dd></div>
+      </dl>
+      <p id="reply"></p>
+
+      <div id="pay" hidden>
+        <canvas id="qr" width="168" height="168" aria-label="Sample payment pattern, not a real QR code"></canvas>
+        <div>
+          <p class="pay-title">Pay <span id="pay-total"></span></p>
+          <p>Sample payment. This is not a real UPI code and no money moves.</p>
+          <button id="pay-done" type="button">Simulate UPI payment</button>
+        </div>
+      </div>
+
+      <article id="ticket" hidden>
+        <div class="stamp">SAMPLE</div>
+        <p class="t-brand">BoloTicket · unreserved</p>
+        <p class="t-route"><span id="t-from"></span><i></i><span id="t-to"></span></p>
+        <dl class="t-grid">
+          <div><dt>Passengers</dt><dd id="t-count"></dd></div>
+          <div><dt>Journey</dt><dd id="t-journey"></dd></div>
+          <div><dt>Fare</dt><dd id="t-fare"></dd></div>
+          <div><dt>Issued</dt><dd id="t-time"></dd></div>
+        </dl>
+        <p class="t-foot">Prototype sample. Not valid for travel. No <span id="t-no"></span></p>
+      </article>
+      <button id="again" type="button" hidden>Next passenger</button>
+    </section>
+  </main>
+
+  <footer>
+    <form id="typed">
+      <label for="typed-text">Microphone not working? Type the sentence:</label>
+      <input id="typed-text" autocomplete="off" placeholder="Barasat, two return tickets">
+      <button type="submit">Send</button>
+    </form>
+    <p>Prototype. Payment and tickets are simulated, fares are indicative, platforms are sample data. Speech recognition needs Chrome and an internet connection.</p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
