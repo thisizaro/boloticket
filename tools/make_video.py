@@ -277,14 +277,15 @@ CARD_SCENES = {
         ("c1",
          '<div class="head logo pop" style="text-align:center"><span class="y">Bolo</span>Ticket</div>'
          '<div class="sub pop" style="--d:.35s;text-align:center;margin-top:18px;font-size:58px">Say where you are going.</div>'
-         '<div class="fade" style="--d:.9s;text-align:center;margin-top:36px;font-size:32px;letter-spacing:3px;color:var(--muted);font-weight:700">TEAM ALLTHINGSGO &nbsp;&middot;&nbsp; INDIA RUNS ON VOICE</div>',
+         '<div class="fade" style="--d:.9s;text-align:center;margin-top:36px;font-size:32px;letter-spacing:3px;color:var(--muted);font-weight:700">TEAM ALLTHINGSGO &nbsp;&middot;&nbsp; INDIA RUNS ON VOICE</div>'
+         '<div class="fade" style="--d:1.3s;text-align:center;margin-top:22px"><span class="pill" style="font-size:44px;padding:8px 40px;margin:0">boloticket.vercel.app</span></div>',
          "BoloTicket. Say where you are going.",
          "BoloTicket. Say where you are going.", None),
     ],
 }
 
 SCENE_ORDER = ["hook", "idea", "bn", "hi", "en", "how", "proto", "plan", "close"]
-TAIL = {"close": 1.4, "plan": 0.4, "proto": 0.4}  # extra hold after narration of last beat
+TAIL = {"close": 1.8, "plan": 0.4, "proto": 0.4}  # extra hold after narration of last beat
 
 
 async def render_cards(wanted):
@@ -358,35 +359,35 @@ DIALOGUES = {
         ("narr", "Bengali, start to finish."),
         ("click", "[data-lang=bn]"),
         ("click", "#talk"),
-        ("mach", 2.2),
+        ("mach", 3.2),
         ("pass", "bn", BN_ORDER, "Barasat, two return tickets."),
         ("mach", 12),
         ("pass", "bn", BN_YES, "Yes."),
-        ("mach", 1.8),
+        ("mach", 3.4),
         ("click", "#pay-done"),
-        ("mach", 2.2),
+        ("mach", 3.8),
         ("wait", 0.6),
     ],
     "hi": [
         ("narr", "Hindi, with a change of mind."),
         ("click", "[data-lang=hi]"),
         ("click", "#talk"),
-        ("mach", 1.0),
+        ("mach", 2.8),
         ("pass", "hi", HI_ORDER, "Barasat, two return tickets."),
-        ("mach", 4.6),
+        ("mach", 7.6),
         ("pass", "hi", HI_CORR, "No, three tickets."),
-        ("mach", 6.4),
+        ("mach", 12),
         ("pass", "hi", HI_YES, "Yes."),
-        ("mach", 1.4),
+        ("mach", 3.0),
         ("click", "#pay-done"),
-        ("mach", 2.2),
+        ("mach", 3.6),
         ("wait", 0.6),
     ],
     "en": [
         ("narr", "And a question, in English."),
         ("click", "[data-lang=en]"),
         ("click", "#talk"),
-        ("mach", 1.0),
+        ("mach", 2.4),
         ("pass", "en", EN_Q, "Which platform for Barasat?"),
         ("mach", 6),
         ("wait", 0.5),
