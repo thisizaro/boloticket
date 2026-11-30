@@ -4,7 +4,7 @@ Buy a local train ticket by speaking. Press one button, say "Barasat, two return
 
 Built by team AllThingsGo for India Runs on Voice (Scaler x Wispr Flow). Theme: public infrastructure and civic services.
 
-Live: https://thisizaro.github.io/boloticket/ (open in Chrome)
+Live link: see the repository description. Open it in Chrome.
 
 ## Run it
 
